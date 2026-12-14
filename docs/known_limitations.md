@@ -54,7 +54,9 @@
 
 ## 環境
 
-- 映像檔只在一台電腦上建過(Windows 11、Docker Desktop、WSL 2、x86-64),重建後工具版本相同。**沒有在第二台電腦上建過**,所以「別台電腦會得到逐位元組相同的結果」是設計目標,還沒有被驗證。
-- 完整流程以兩種方式跑過:(a) 透過 `env/run.ps1`(PowerShell,掛載 Windows 檔案系統上的目錄),包含一次從 GitHub 重新 clone 之後的完整執行,`git status` 只顯示 log 有變動;(b) 在同一個映像檔的容器裡,把 repo 以 tar 串流送入再把結果取回。兩種方式的結果檔相同。
-- **`env/build.sh`、`env/run.sh`、`env/check.sh` 這三個 bash 包裝腳本還沒有搭配真正的 Docker 執行過。** 開發用的電腦上,Docker Desktop 的 WSL 整合在開發期間處於關閉狀態,WSL 裡沒有 `docker` 指令,也無法掛載 WSL 檔案系統上的目錄;所以上面 (b) 是用繞道的方式執行同一組指令。這三個腳本只用一個假的 `docker` 指令檢查過它們組出來的命令列(與手動執行的命令相同,只差掛載目錄的方式)。請第一位在 Linux、macOS 或 WSL 上使用的人回報結果。
-- 沒有在 macOS 與原生 Linux 上測試。腳本一律指定 `--platform linux/amd64`,Apple silicon 上會以模擬方式執行同一份 x86-64 工具(較慢);這條路徑沒有測試過。
+- 映像檔只在一台電腦上建過(Windows 11、Docker Desktop、WSL 2 的 Ubuntu 22.04、x86-64),重建三次,工具版本都相同。**沒有在第二台電腦上建過**,所以「別台電腦會得到逐位元組相同的結果」是設計目標,還沒有被驗證。
+- 兩組包裝腳本都在這台電腦上實際執行過:
+  - bash 版(在 WSL 裡,repo 放在 WSL 檔案系統):`env/build.sh --force` 從頭重建映像檔、`env/check.sh` 通過、`env/run.sh python3 common/flow/run_all.py` 11 個步驟全部通過,執行後 `git status` 只顯示 log 有變動,產生的檔案屬於呼叫者。
+  - PowerShell 版(repo 放在 Windows 檔案系統):`env\build.ps1`、`env\run.ps1` 同樣跑過環境檢查與完整流程,包含從 GitHub 重新 clone 之後的執行,結果檔相同。
+- 沒有在 macOS 與原生 Linux 上測試。bash 腳本避開了 bash 3.2(macOS 預設)不接受的寫法,但沒有在 bash 3.2 上執行過;Git Bash 也沒有測試過。
+- 腳本一律指定 `--platform linux/amd64`,Apple silicon 上會以模擬方式執行同一份 x86-64 工具(較慢);這條路徑沒有測試過。

@@ -42,7 +42,7 @@ env/check.sh                                  # 確認工具版本與元件庫�
 env/run.sh python3 common/flow/run_all.py     # 跑完整流程(約 1.5 分鐘)
 ```
 
-Windows PowerShell 用 `.\env\build.ps1` 與 `.\env\run.ps1`。詳細說明與常見問題見 [env/README.md](env/README.md)。目前實際跑過的是 PowerShell 這條路徑;三個 bash 腳本還沒有搭配真正的 Docker 執行過(見 [docs/known_limitations.md](docs/known_limitations.md) 的「環境」)。
+Windows PowerShell 用 `.\env\build.ps1` 與 `.\env\run.ps1`。詳細說明與常見問題見 [env/README.md](env/README.md)。兩組腳本都在 Windows 11 + Docker Desktop + WSL 2 上實際跑過;macOS 與原生 Linux 還沒有人測試(見 [docs/known_limitations.md](docs/known_limitations.md) 的「環境」)。
 
 ## 給其他類別的負責人
 

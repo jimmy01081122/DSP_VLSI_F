@@ -81,7 +81,7 @@ env/run.sh iverilog -g2012 -o build/a.vvp my_test.v
 
 ## 常見問題
 
-- **`docker: command not found`(在 WSL 裡)**:Docker Desktop 的 Settings → Resources → WSL integration 要對你使用的發行版開啟;只開「default WSL distro」時,非預設的發行版沒有 `docker` 指令,也無法掛載該發行版裡的目錄。改好之後重開 Docker Desktop。
+- **`docker: command not found`(在 WSL 裡)**:Docker Desktop 的 Settings → Resources → WSL integration 要對你使用的發行版開啟;只開「default WSL distro」時,非預設的發行版沒有 `docker` 指令,也無法掛載該發行版裡的目錄。用 `wsl -l -v` 看哪一個是預設(有 `*` 的那個);如果預設變成了 `docker-desktop`,執行 `wsl --set-default <你的發行版>` 即可,不需要重開 Docker Desktop。
 - **建映像檔時下載很慢或失敗**:`snapshot.debian.org` 有時會限速。重跑 `env/build.sh` 即可,Dockerfile 已設定自動重試。
 - **`env/check.sh` 顯示版本不同**:映像檔是舊的或被改過。執行 `env/build.sh --force` 重建。
 - **Windows 上 clone 之後 `.sh` 無法執行**:repo 的 `.gitattributes` 已把換行固定為 LF;如果仍然出現 `\r` 錯誤,檢查 git 的 `core.autocrlf` 設定後重新 clone。
