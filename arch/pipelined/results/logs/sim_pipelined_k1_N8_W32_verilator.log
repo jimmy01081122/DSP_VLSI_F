@@ -2,7 +2,7 @@ $ verilator --binary --timing -Wall -Wno-fatal -Wno-TIMESCALEMOD -Wno-BLKSEQ --b
 python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtb_sorter.cpp Vtb_sorter___024root__DepSet_h09acef5d__0.cpp Vtb_sorter___024root__DepSet_h4476da6f__0.cpp Vtb_sorter__main.cpp Vtb_sorter__ConstPool_0.cpp Vtb_sorter___024root__Slow.cpp Vtb_sorter___024root__DepSet_h09acef5d__0__Slow.cpp Vtb_sorter___024root__DepSet_h4476da6f__0__Slow.cpp Vtb_sorter__Syms.cpp > Vtb_sorter__ALL.cpp
 - V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
 - Verilator: Built from 0.129 MB sources in 9 modules, into 0.279 MB in 9 C++ files needing 0.000 MB
-- Verilator: Walltime 3.651 s (elab=0.008, cvt=0.033, bld=3.597); cpu 0.054 s on 2 threads; alloced 12.035 MB
+- Verilator: Walltime 3.688 s (elab=0.008, cvt=0.026, bld=3.641); cpu 0.048 s on 2 threads; alloced 12.031 MB
 $ build/sim/pipelined_k1_N8_W32/obj_dir/tb +STIM=build/vec/N8_W32/stim.txt +GOLD=build/vec/N8_W32/golden.txt
 TB_CONFIG N=8 W=32 P=1 S=6
 TB_STAGE s=1 cyc=11 got=0000000100000005000000060000000200000004000000080000000700000003 exp=0000000100000005000000060000000200000004000000080000000700000003 OK
@@ -25,5 +25,5 @@ TB_COUNTS accepted=43765 checked=43747 flushed=18 unexpected=0 leftover=0 xerr=0
 TB_RESULT PASS pass=43747 fail=0
 - common/tb/tb_sorter.sv:392: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
-- Verilator: $finish at 475us; walltime 0.369 s; speed 1.291 ms/s
-- Verilator: cpu 0.368 s on 1 threads; alloced 89 MB
+- Verilator: $finish at 475us; walltime 0.360 s; speed 1.305 ms/s
+- Verilator: cpu 0.364 s on 1 threads; alloced 89 MB

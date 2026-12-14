@@ -8,12 +8,12 @@ $ verilator --binary --timing -Wall -Wno-fatal -Wno-TIMESCALEMOD --build-jobs 2 
 python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtb_cae.cpp Vtb_cae___024root__DepSet_h52abb1d0__0.cpp Vtb_cae___024root__DepSet_h3ea7928d__0.cpp Vtb_cae__main.cpp Vtb_cae___024root__Slow.cpp Vtb_cae___024root__DepSet_h52abb1d0__0__Slow.cpp Vtb_cae___024root__DepSet_h3ea7928d__0__Slow.cpp Vtb_cae__Syms.cpp > Vtb_cae__ALL.cpp
 - V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
 - Verilator: Built from 0.058 MB sources in 5 modules, into 0.117 MB in 8 C++ files needing 0.000 MB
-- Verilator: Walltime 4.118 s (elab=0.001, cvt=0.005, bld=4.106); cpu 0.010 s on 2 threads; alloced 10.027 MB
+- Verilator: Walltime 3.990 s (elab=0.001, cvt=0.005, bld=3.978); cpu 0.011 s on 2 threads; alloced 10.027 MB
 $ build/unit/cae_W4/obj_dir/tb
 TB_CONFIG W=4 NRAND=20000
 TB_COUNTS pairs=256 checks=512 fail=0
 TB_RESULT PASS pass=512 fail=0
 - common/tb/tb_cae.sv:107: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
-- Verilator: $finish at 512ns; walltime 0.001 s; speed 364.359 us/s
+- Verilator: $finish at 512ns; walltime 0.001 s; speed 414.957 us/s
 - Verilator: cpu 0.001 s on 1 threads; alloced 89 MB

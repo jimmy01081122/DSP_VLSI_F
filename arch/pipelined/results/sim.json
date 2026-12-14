@@ -577,31 +577,52 @@
  },
  "vectors": {
   "16": {
-   "edge": 92,
-   "gap": 1000,
-   "golden": 1,
-   "perm": 40320,
-   "random": 2000,
-   "reset": 96,
-   "zero_one": 256
+   "resets": 3,
+   "sets": {
+    "edge": 92,
+    "gap": 1000,
+    "golden": 1,
+    "perm": 40320,
+    "random": 2000,
+    "reset": 96,
+    "zero_one": 256
+   },
+   "sha256": {
+    "golden.txt": "a68c255fb0dfd283072678b121a94e7490ddce2d662331461acd0db9f6ae1547",
+    "stim.txt": "2dc8e0a67fb2138f8ee7db60df79a3ad860c3c37dd823f78dc89c0695b20e44a"
+   }
   },
   "32": {
-   "edge": 92,
-   "gap": 1000,
-   "golden": 1,
-   "perm": 40320,
-   "random": 2000,
-   "reset": 96,
-   "zero_one": 256
+   "resets": 3,
+   "sets": {
+    "edge": 92,
+    "gap": 1000,
+    "golden": 1,
+    "perm": 40320,
+    "random": 2000,
+    "reset": 96,
+    "zero_one": 256
+   },
+   "sha256": {
+    "golden.txt": "6ae40d750c8a174b1a03deabfead4790a653e85b6405bcf963ffea7f92ea839d",
+    "stim.txt": "2c43f2813df1b9d5d71e0a5117ca44402fb0424b13d281bfae8a8ef59b41b91c"
+   }
   },
   "8": {
-   "edge": 92,
-   "gap": 1000,
-   "golden": 1,
-   "perm": 40320,
-   "random": 2000,
-   "reset": 96,
-   "zero_one": 256
+   "resets": 3,
+   "sets": {
+    "edge": 92,
+    "gap": 1000,
+    "golden": 1,
+    "perm": 40320,
+    "random": 2000,
+    "reset": 96,
+    "zero_one": 256
+   },
+   "sha256": {
+    "golden.txt": "d947dbb963d50706a86a9354ae794694c28001657c30958090b73fcb46889927",
+    "stim.txt": "12db2cc5102e8ab6782a1f757e6f9d006d9f3b80219cafa71c624a5e69ed5559"
+   }
   }
  }
 }

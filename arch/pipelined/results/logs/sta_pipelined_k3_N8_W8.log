@@ -1,7 +1,7 @@
 $ yosys-abc -c read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/pipelined_k3_N8_W8/sta.blif; topo; stime -p
 ABC command line: "read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/pipelined_k3_N8_W8/sta.blif; topo; stime -p".
 
-Library "NangateOpenCellLibrary" from "lib/nangate45/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.06 sec
+Library "NangateOpenCellLibrary" from "lib/nangate45/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.05 sec
 Warning: Detected 2 multi-output gates (for example, "FA_X1").
 WireLoad = "none"  [1;33mGates =   1230[0m ( 25.6 %)   [1;32mCap =  4.1 ff[0m ( 15.3 %)   [1;36mArea =     1865.72[0m ( 68.0 %)   [1;35mDelay =  1058.58 ps[0m  ( 38.4 %)               
 Path  0 --     364 : 0    5 pi        A =   0.00  Df =  19.6   -6.8 ps  S =  20.3 ps  Cin =  0.0 ff  Cout =   7.7 ff  Cmax =   0.0 ff  G =    0  

@@ -17,13 +17,14 @@ docker version --format '{{.Server.Version}}' >/dev/null 2>&1 || {
     exit 1
 }
 
-args=()
+# (no empty arrays: bash 3.2, the default on macOS, rejects them under set -u)
+args=(--platform "$PLATFORM")
 if [ "${1:-}" = "--force" ]; then
     args+=(--no-cache)
 elif docker image inspect "$IMAGE" >/dev/null 2>&1; then
     echo "image $IMAGE already exists (use --force to rebuild)"
     exit 0
 fi
-echo "building $IMAGE ..."
+echo "building $IMAGE ($PLATFORM) ..."
 docker build "${args[@]}" -t "$IMAGE" "$here"
 echo "built $IMAGE -- now run: env/check.sh"

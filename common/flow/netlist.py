@@ -319,23 +319,19 @@ def comparator_instance(cell_name):
     return m.group(1) if m else None
 
 
-def comparator_depth(info, start_net=None):
+def comparator_depth(info):
     """Largest number of comparator instances on a combinational path.
 
     For every net of the timing netlist: the maximum, over all paths from a
     primary input (a register output or an input port) to this net, of the
-    number of comparator instances the path runs through.  With start_net
-    only paths that begin at that primary input count; nets it cannot reach
-    get None.
+    number of comparator instances the path runs through.
 
     This is a property of the netlist structure, independent of any delay
     model.  Returns {net: depth}.
     """
     drivers = info["drivers"]
     inst_of = {}
-    depth = {}
-    for pi in info["pi_nets"]:
-        depth[pi] = 0 if (start_net is None or pi == start_net) else None
+    depth = {pi: 0 for pi in info["pi_nets"]}
     # iterative post-order walk from every primary output
     for po in info["po_nets"]:
         stack = [po]
@@ -344,8 +340,8 @@ def comparator_depth(info, start_net=None):
             if n in depth:
                 stack.pop()
                 continue
-            if n not in drivers:               # undriven net / constant
-                depth[n] = None if start_net is not None else 0
+            if n not in drivers:               # constant
+                depth[n] = 0
                 stack.pop()
                 continue
             cname, ins = drivers[n]
@@ -355,15 +351,12 @@ def comparator_depth(info, start_net=None):
                 continue
             inst = comparator_instance(cname)
             inst_of[n] = inst
-            best = None
+            best = 0
             for i in ins:
                 d = depth[i]
-                if d is None:
-                    continue
                 if inst is not None and inst_of.get(i) != inst:
                     d += 1
-                if best is None or d > best:
-                    best = d
+                best = max(best, d)
             depth[n] = best
             stack.pop()
     return depth

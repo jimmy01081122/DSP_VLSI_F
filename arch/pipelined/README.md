@@ -74,4 +74,4 @@ k = 3:
 env/run.sh python3 common/flow/run_all.py --arch pipelined
 ```
 
-結果檔在 `results/`,每一次工具執行的 log 在 `results/logs/`。
+結果檔在 `arch/pipelined/results/`,每一次工具執行的 log 在 `arch/pipelined/results/logs/`。這個指令不會更新 `docs/granularity.md`;要連分析一起更新,不加 `--arch` 執行。

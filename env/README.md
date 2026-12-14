@@ -12,7 +12,7 @@
 | rsvg-convert | 2.60.0 | SVG 轉 PNG |
 | Python | 3.13.5(matplotlib 3.10.1) | 參考模型、流程腳本、圖表 |
 
-完整版本字串在 [versions.lock](versions.lock)。版本之所以固定:基底映像檔以 digest 指定,套件從指定日期的 Debian snapshot(`snapshot.debian.org`,2026-12-01)安裝,所以不論哪一天、在哪一台電腦上建,內容都一樣。
+完整版本字串在 [versions.lock](versions.lock)。固定版本的方法:基底映像檔以 digest 指定,套件從指定日期的 Debian snapshot(`snapshot.debian.org`,2026-12-01)安裝,而且一律使用 x86-64 版本(`image.conf` 的 `PLATFORM=linux/amd64`)。目的是不論哪一天、在哪一台電腦上建,都得到同樣的工具;目前只在一台電腦上驗證過(見文末)。
 
 ## 第一次使用
 
@@ -57,7 +57,7 @@ env/run.sh yosys -V
 env/run.sh iverilog -g2012 -o build/a.vvp my_test.v
 ```
 
-容器以呼叫者的使用者身分執行,產生的檔案不會變成 root 所有。容器每次用完就刪除,所有要保留的東西都寫在 repo 目錄裡。
+`env/run.sh` 讓容器以呼叫者的使用者身分執行,產生的檔案不會變成 root 所有。`env\run.ps1` 的容器以 root 執行(Windows 檔案系統上的檔案沒有 Unix 擁有者,不受影響)。容器每次用完就刪除,所有要保留的東西都寫在 repo 目錄裡。
 
 ## 檔案
 
@@ -85,6 +85,7 @@ env/run.sh iverilog -g2012 -o build/a.vvp my_test.v
 - **建映像檔時下載很慢或失敗**:`snapshot.debian.org` 有時會限速。重跑 `env/build.sh` 即可,Dockerfile 已設定自動重試。
 - **`env/check.sh` 顯示版本不同**:映像檔是舊的或被改過。執行 `env/build.sh --force` 重建。
 - **Windows 上 clone 之後 `.sh` 無法執行**:repo 的 `.gitattributes` 已把換行固定為 LF;如果仍然出現 `\r` 錯誤,檢查 git 的 `core.autocrlf` 設定後重新 clone。
+- **Apple silicon(arm64)**:腳本指定 `--platform linux/amd64`,Docker Desktop 會用模擬方式執行,速度較慢但工具與 x86-64 的電腦相同。這條路徑還沒有人測試過。
 - **不能用 Docker 的情況**:可以自行安裝上表相同版本的工具後直接執行 `python3 common/flow/run_all.py`;但版本不同時合成結果會不同,這樣得到的數字不要 commit 進結果檔。
 
 ## 在哪些環境實際跑過

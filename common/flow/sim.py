@@ -52,6 +52,10 @@ def make_vectors(widths):
     ref.self_check(verbose=False)
     for w in widths:
         metas[w] = gv.generate(w, vec_dir(w))
+        # the vector files are not committed (they are regenerated on every
+        # run); their checksums are, so that a result can be tied to them
+        metas[w]["sha256"] = {f: fl.sha256(os.path.join(vec_dir(w), f))
+                              for f in ("stim.txt", "golden.txt")}
     return metas
 
 
@@ -332,7 +336,8 @@ def main():
     rows.sort(key=lambda r: order.get((r["variant"], r["w"], r["simulator"]), 1e9))
     fl.write_json(os.path.join(rd, "sim.json"), {
         "arch": arch.NAME, "testbench": TB, "categories": gv.CATS,
-        "vectors": {str(w): m["sent"] for w, m in metas.items()},
+        "vectors": {str(w): {"sets": m["sent"], "resets": m["resets"], "sha256": m["sha256"]}
+                    for w, m in metas.items()},
         "tools": {k: v for k, v in fl.tool_versions().items()
                   if k in ("iverilog", "verilator", "python")},
         "rows": rows})

@@ -2,15 +2,14 @@
 """Build the result file of one architecture in the unified column set.
 
     python3 common/flow/metrics.py --arch pipelined     # one architecture
-    python3 common/flow/metrics.py --all                # every architecture,
-                                                        # then results/metrics.csv
+    python3 common/flow/metrics.py --all                # every architecture
 
 Reads   arch/<name>/results/sim.json and synth.json (written by sim.py and
         synth.py) -- nothing is measured here.
 Writes  arch/<name>/results/metrics.csv        unified columns, one row per
                                                variant and W
         arch/<name>/results/theory_check.md    theory against measurement
-        results/metrics.csv                    all architectures (--all)
+        results/metrics.csv                    all architectures, always
 
 The columns are defined in docs/metrics.md; every category uses the same
 ones, so that the files can be concatenated into the overall table.
@@ -86,6 +85,11 @@ def build(arch):
             if m is not None and t != m:
                 why = notes_cfg.get(k) or "no explanation given in arch.py (NOTES)"
                 notes.append("%s: theory %s, measured %s -- %s" % (label, t, m, why))
+        if sy and sy.get("netlist_cmp_depth") is not None \
+                and sy["netlist_cmp_depth"] != sy.get("path_cmp_theory"):
+            notes.append("comparators in series between registers: theory %s, measured %s -- %s"
+                         % (sy.get("path_cmp_theory"), sy["netlist_cmp_depth"],
+                            notes_cfg.get("path_stages") or "no explanation given in arch.py (NOTES)"))
         row["notes"] = notes
         rows.append(row)
     return rows, syn_rows
@@ -117,7 +121,9 @@ def theory_check(arch, rows, syn_rows):
         "- CAE 數(實際):合成後網表中比較器模組 `cmp_gt` 的個數。",
         "- 暫存器位元數(實際):合成後網表中正反器元件的個數。",
         "- 延遲週期數、每組週期數(實際):Icarus Verilog 模擬中由 testbench 量到的值。",
-        "- 關鍵路徑(實際):網表中暫存器到暫存器之間最多串接的比較器個數,以及 ABC `stime` 回報的最長組合路徑延遲。",
+        "- 關鍵路徑串接的 CAE 級數(實際):合成後網表中,任兩個暫存器(或埠)之間的組合路徑最多經過幾個比較器;純結構量,與延遲模型無關。",
+        "- 關鍵路徑延遲:ABC `stime` 回報的最長組合路徑延遲。延遲沒有理論值(理論上只知道串接的級數),所以只列實際值。",
+        "- 「組態」指一種變體(variant)在一種位元寬度下的設計;本架構有 %d 種變體 × %d 種位元寬度。" % (len(arch.VARIANTS), len(fl.WIDTHS)),
         "",
     ]
     header = ["組態", "W", "CAE 數", "暫存器位元數", "延遲週期數", "每組週期數",
@@ -159,14 +165,16 @@ def theory_check(arch, rows, syn_rows):
     paths = []
     for r in rows:
         sy = syn_rows.get((r["variant"], r["w"]), {})
-        if sy.get("path_start"):
-            paths.append([r["variant"], r["w"], sy.get("crit_delay_ns"),
-                          "`%s`" % sy["path_start"], "`%s`" % sy["path_end"],
-                          sy.get("path_cmp_actual")])
+        if sy.get("path_end"):
+            paths.append([r["variant"], r["w"], sy.get("crit_delay_ns"), "`%s`" % sy["path_end"],
+                          pair(sy.get("path_cmp_theory", "–"), sy.get("path_cmp_actual"))])
     if paths:
-        lines += ["## ABC 回報的關鍵路徑起訖點", "",
-                  "起點與終點取自 ABC `stime -p`;「兩點間最多串接的 CAE 級數」是在同一份網表上算出的結構量。", "",
-                  md_table(["組態", "W", "延遲 (ns)", "起點", "終點", "兩點間最多串接的 CAE 級數"], paths), ""]
+        lines += ["## 關鍵路徑的終點", "",
+                  "終點取自 ABC `stime -p`(延遲最大的那個暫存器輸入或輸出埠)。"
+                  "「終點之前最多串接的 CAE 級數」是在同一份網表上算出的結構量:所有通到這個終點的路徑中,經過最多比較器的那一條。"
+                  "ABC 印出的路徑清單沒有採用:它在某些閘會走到不是最晚到達的那個輸入(例如 MUX 的資料輸入,而真正最晚到的是來自比較器的選擇訊號),"
+                  "所以清單上的元件與起點不可靠;`synth.csv` 的 `abc_trace_start` 欄只供除錯。", "",
+                  md_table(["組態", "W", "延遲 (ns)", "終點", "終點之前最多串接的 CAE 級數(理論 / 實際)"], paths), ""]
     notes = [(r["variant"], r["w"], n) for r in rows for n in r["notes"]]
     lines += ["## 理論值與實際值不一致之處", ""]
     if notes:
@@ -219,9 +227,16 @@ def main():
                      fl.fmt(r.get("throughput_per_ns")), fl.fmt(r.get("area_time_um2_ns")),
                      r["sim_status"], r["synth_status"],
                      "" if not r["notes"] else "  <- " + "; ".join(r["notes"])))
-    if args.all:
-        fl.write_csv(os.path.join("results", "metrics.csv"), every, COLUMNS)
-        print("metrics: %d rows -> results/metrics.csv" % len(every))
+    # the merged file always holds every architecture: with --arch the rows
+    # of the others are rebuilt from their result files (not rewritten there)
+    merged = []
+    for name in fl.arch_names():
+        if name in names:
+            merged += [r for r in every if r["arch"] == name]
+        else:
+            merged += build(fl.load_arch(name))[0]
+    fl.write_csv(os.path.join("results", "metrics.csv"), merged, COLUMNS)
+    print("metrics: %d rows -> results/metrics.csv" % len(merged))
     return 0 if bad == 0 else 1
 
 

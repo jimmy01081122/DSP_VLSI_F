@@ -16,8 +16,14 @@ Steps, in this order (each is also a script of its own in common/flow/):
     analysis  every analysis/*.py                                 (all only)
 
 A step that fails does not stop the run; the summary at the end lists what
-passed, what failed and what was not run, and the exit status is 0 only if
-every step passed.  Results: results/run_summary.csv
+passed, what failed and what was not run.  The exit status is 0 if no step
+failed (steps left out with --arch, --skip or --only do not count as
+failures).  A complete run also writes results/run_summary.csv.
+
+With --arch the steps that concern all architectures together (unit,
+analysis) are not run; the merged results/metrics.csv is still rewritten
+from the result files of all architectures.  Run the script without options
+before committing results, so that the analysis is up to date as well.
 """
 import argparse
 import glob
@@ -86,9 +92,13 @@ def main():
         fl.write_csv(os.path.join("results", "run_summary.csv"), rows,
                      ["step", "status", "exit_status", "command"])
         fl.write_json(os.path.join("results", "tools.json"), fl.tool_versions())
-    bad = [r for r in rows if r["status"] != "PASS"]
-    print("run_all: %d of %d steps PASS%s" % (len(rows) - len(bad), len(rows),
-          "" if not bad else " -- not PASS: " + ", ".join(r["step"] for r in bad)))
+    ran = [r for r in rows if r["status"] != "NOT RUN"]
+    bad = [r for r in ran if r["status"] != "PASS"]
+    skipped = [r["step"] for r in rows if r["status"] == "NOT RUN"]
+    print("run_all: %d of %d steps PASS%s%s" % (
+        len(ran) - len(bad), len(ran),
+        "" if not bad else " -- FAIL: " + ", ".join(r["step"] for r in bad),
+        "" if not skipped else " -- not run: " + ", ".join(skipped)))
     return 0 if not bad else 1
 
 

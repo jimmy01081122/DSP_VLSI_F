@@ -49,4 +49,4 @@ RTL 全部來自 `common/rtl/`:`cmp_gt.v`、`cae.v`、`bitonic_stage.v`、`biton
 env/run.sh python3 common/flow/run_all.py --arch parallel
 ```
 
-結果檔在 `results/`,每一次工具執行的 log 在 `results/logs/`。
+結果檔在 `arch/parallel/results/`,每一次工具執行的 log 在 `arch/parallel/results/logs/`。這個指令不會更新 `docs/granularity.md`;要連分析一起更新,不加 `--arch` 執行。

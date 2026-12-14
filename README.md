@@ -25,9 +25,9 @@
 | 每 2 級管線化(k = 2) | 5643.19 | 7071.7 | 24 | 516 | 0.8629 | 4 | 1 | 9.2711 | 4869.51 |
 | 每 3 級管線化(k = 3) | 4990.692 | 6254 | 24 | 387 | 1.3062 | 3 | 1 | 6.1246 | 6518.84 |
 
-- 12 個組態(4 種架構 × W = 8、16、32)的模擬在 Icarus Verilog 與 Verilator 上全部通過且結果相同,包含黃金範例的逐級比對與 1 到 8 的全部 40,320 種排列。
+- 12 個組態(全平行 1 種、管線化 3 種切法,各 W = 8、16、32)的模擬在 Icarus Verilog 與 Verilator 上全部通過且結果相同,包含黃金範例的逐級比對與 1 到 8 的全部 40,320 種排列。
 - CAE 數、暫存器位元數、延遲週期數、每組週期數的理論值與實際值在 12 個組態全部一致。
-- 延遲是 ABC 估計的最長組合路徑,**不含正反器的 clk→Q 與 setup 時間,也不含繞線**;吞吐量與面積時間乘積都建立在這個估計值上。
+- 延遲是 ABC 估計的最長組合路徑,**不含正反器的 clk→Q 與 setup 時間,也不含繞線**;吞吐量與面積時間乘積都建立在這個估計值上。面積與延遲的數值也和合成方式有關(見 [docs/granularity.md](docs/granularity.md) 的對照),只適合在本專案的架構之間比較。
 - 完整數據:[results/metrics.csv](results/metrics.csv)。切割間隔的分析:[docs/granularity.md](docs/granularity.md)。
 
 ![面積、關鍵路徑延遲與面積時間乘積對切割間隔 k](docs/fig/granularity_tradeoff.png)
@@ -42,13 +42,13 @@ env/check.sh                                  # 確認工具版本與元件庫�
 env/run.sh python3 common/flow/run_all.py     # 跑完整流程(約 1.5 分鐘)
 ```
 
-Windows PowerShell 用 `.\env\build.ps1` 與 `.\env\run.ps1`。詳細說明與常見問題見 [env/README.md](env/README.md)。
+Windows PowerShell 用 `.\env\build.ps1` 與 `.\env\run.ps1`。詳細說明與常見問題見 [env/README.md](env/README.md)。目前實際跑過的是 PowerShell 這條路徑;三個 bash 腳本還沒有搭配真正的 Docker 執行過(見 [docs/known_limitations.md](docs/known_limitations.md) 的「環境」)。
 
 ## 給其他類別的負責人
 
 1. 照 [env/README.md](env/README.md) 建好環境,確認 `env/check.sh` 通過,而且重跑流程之後結果檔沒有變動。
 2. 讀 [docs/interface.md](docs/interface.md)(頂層介面)與 [docs/metrics.md](docs/metrics.md)(結果檔的欄位)。
-3. 照 [arch/_template/README.md](arch/_template/README.md) 複製範本、放入 RTL、填理論值,然後執行 `env/run.sh python3 common/flow/run_all.py --arch <name>`。
+3. 照 [arch/_template/README.md](arch/_template/README.md) 複製範本、放入 RTL、填理論值,然後執行 `env/run.sh python3 common/flow/run_all.py --arch <name>`;要 commit 結果之前再不加選項跑一次完整的 `run_all.py`。
 4. 共用的部分(`common/`、`lib/`、`env/`)會影響所有架構的數字,需要改動時先討論。
 
 ## 目錄結構

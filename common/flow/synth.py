@@ -51,7 +51,7 @@ COLUMNS = [
     "cells", "cells_reg", "cells_cmp", "cells_mux_ctrl",
     "cae_theory", "cae_actual", "ff_bits_theory", "ff_bits_actual",
     "crit_delay_ns", "path_cmp_theory", "path_cmp_actual", "netlist_cmp_depth",
-    "path_start", "path_end", "area_per_comparator_um2",
+    "path_end", "abc_trace_start", "area_per_comparator_um2",
     "yosys_warnings", "problems", "log",
 ]
 
@@ -67,7 +67,6 @@ CHECK_COLUMNS = [
 WARNING_WAIVERS = [
     r"Found unsupported expression .* in pin attribute of cell",   # liberty cells without a logic function
     r"Yosys has only limited support for tri-state logic",        # tri-state cells of the library
-    r"wire '\\.*' is assigned in a block",                          # none expected; kept visible if it appears
 ]
 
 
@@ -160,7 +159,7 @@ def run_one(arch, var, w, lib, mode):
     log_text = fl.read(log)
     res["warnings"] = yosys_warnings(log_text)
     res["abc_delay_in_log_ps"] = abc_delay_in_log(log_text)
-    if re.search(r"found and reported [1-9]\d* problems", log_text):
+    if re.search(r"found and reported [1-9]\d* problems", log_text, re.I):
         res["problems"].append("yosys `check` reports problems")
 
     design = nl.load_json(os.path.join(out, "mapped.json"))
@@ -199,15 +198,29 @@ def run_one(arch, var, w, lib, mode):
     tm["end_net"] = info["po_nets"][tm["end_po"]] if tm["end_po"] < len(info["po_nets"]) else None
     tm["start_name"] = describe(info, tm["start_net"], info["pi_kind"])
     tm["end_name"] = describe(info, tm["end_net"], info["po_kind"])
-    # comparators in series: over the whole netlist, and between the two end
-    # points of the critical path.  (The cell list that ABC prints for the
-    # path is not used for this: where two fan-ins are equally critical it
-    # may step to the one that skips a comparator.)
+    # Comparators in series: the maximum over the whole netlist, and the
+    # maximum over all paths that end at the critical end point.  The path
+    # listing that ABC prints is not used for this: it can step to an input
+    # of a gate that is not the critical one (for example the data input of
+    # a multiplexer whose select arrives last), so neither its cell list nor
+    # its first point is reliable.  The end point and the delay are.
     every = nl.comparator_depth(info)
     tm["netlist_cmp_depth"] = max([every[n] for n in info["po_nets"] if every.get(n) is not None] or [0])
-    tm["path_cmp"] = nl.comparator_depth(info, tm["start_net"]).get(tm["end_net"])
+    tm["path_cmp"] = every.get(tm["end_net"])
     res["timing"] = tm
     return res
+
+
+def with_script(res, dst):
+    """Copy the Yosys log of one run to the results, with the script that
+    produced it in front (the script itself stays in build/)."""
+    tmp = res["yosys_log"] + ".with_script"
+    with open(tmp, "w") as f:
+        f.write("===== Yosys script (%s) =====\n" % os.path.join(res["out"], "synth.ys"))
+        f.write(fl.read(os.path.join(res["out"], "synth.ys")))
+        f.write("===== Yosys log =====\n")
+        f.write(fl.read(res["yosys_log"]))
+    fl.copy_log(tmp, dst)
 
 
 def synthesize(arch, var, w, lib):
@@ -221,7 +234,7 @@ def synthesize(arch, var, w, lib):
            "problems": list(off["problems"]),
            "log": os.path.join(rd, "logs", "synth_%s.log" % t)}
     if os.path.isfile(off["yosys_log"]):
-        fl.copy_log(off["yosys_log"], row["log"])
+        with_script(off, row["log"])
     if "sta_log" in off:
         fl.copy_log(off["sta_log"], os.path.join(rd, "logs", "sta_%s.log" % t))
     b, tm = off.get("breakdown"), off.get("timing")
@@ -250,14 +263,12 @@ def synthesize(arch, var, w, lib):
     if tm:
         row.update({
             "crit_delay_ns": round(tm["delay_ps"] / 1000.0, 4),
-            "path_start": tm["start_name"], "path_end": tm["end_name"],
+            "path_end": tm["end_name"], "abc_trace_start": tm["start_name"],
             "path_cmp_actual": tm["path_cmp"],
             "netlist_cmp_depth": tm["netlist_cmp_depth"],
         })
-        if tm["path_cmp"] is None:
-            row["problems"].append("the end point of the critical path cannot be reached from its start point")
-        elif tm["path_cmp"] != th["path_stages"]:
-            row["problems"].append("up to %d comparators between the end points of the critical path, theory %d"
+        if tm["path_cmp"] != th["path_stages"]:
+            row["problems"].append("up to %s comparators in series before the critical end point, theory %d"
                                    % (tm["path_cmp"], th["path_stages"]))
         if tm["netlist_cmp_depth"] != th["path_stages"]:
             row["problems"].append("up to %d comparators in series between registers, theory %d"
@@ -270,7 +281,9 @@ def synthesize(arch, var, w, lib):
            "area_um2": row.get("area_um2"), "crit_delay_ns": row.get("crit_delay_ns"),
            "stime_method_check": "not run"}
     if os.path.isfile(flat["yosys_log"]):
-        text = fl.read(flat["yosys_log"])
+        text = ("===== Yosys script (%s) =====\n" % os.path.join(flat["out"], "synth.ys")
+                + fl.read(os.path.join(flat["out"], "synth.ys"))
+                + "===== Yosys log =====\n" + fl.read(flat["yosys_log"]))
         if "sta_log" in flat:
             text += "\n\n===== ABC stime -p on the written netlist =====\n" + fl.read(flat["sta_log"])
         tmp = os.path.join(flat["out"], "flat_combined.log")

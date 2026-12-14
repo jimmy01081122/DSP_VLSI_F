@@ -6,7 +6,9 @@
 - CAE 數(實際):合成後網表中比較器模組 `cmp_gt` 的個數。
 - 暫存器位元數(實際):合成後網表中正反器元件的個數。
 - 延遲週期數、每組週期數(實際):Icarus Verilog 模擬中由 testbench 量到的值。
-- 關鍵路徑(實際):網表中暫存器到暫存器之間最多串接的比較器個數,以及 ABC `stime` 回報的最長組合路徑延遲。
+- 關鍵路徑串接的 CAE 級數(實際):合成後網表中,任兩個暫存器(或埠)之間的組合路徑最多經過幾個比較器;純結構量,與延遲模型無關。
+- 關鍵路徑延遲:ABC `stime` 回報的最長組合路徑延遲。延遲沒有理論值(理論上只知道串接的級數),所以只列實際值。
+- 「組態」指一種變體(variant)在一種位元寬度下的設計;本架構有 3 種變體 × 3 種位元寬度。
 
 ## 主要比較點:N = 8,W = 16
 
@@ -37,21 +39,21 @@ N = 8 時 n = log2 N = 3,級數 S = n(n+1)/2 = 6。
 | k2 | 每 2 級管線化 | S·N/2 | (1 + ⌈S/k⌉)·(N·W + 1) | 1 + ⌈S/k⌉ | 1 | k |
 | k3 | 每 3 級管線化 | S·N/2 | (1 + ⌈S/k⌉)·(N·W + 1) | 1 + ⌈S/k⌉ | 1 | k |
 
-## ABC 回報的關鍵路徑起訖點
+## 關鍵路徑的終點
 
-起點與終點取自 ABC `stime -p`;「兩點間最多串接的 CAE 級數」是在同一份網表上算出的結構量。
+終點取自 ABC `stime -p`(延遲最大的那個暫存器輸入或輸出埠)。「終點之前最多串接的 CAE 級數」是在同一份網表上算出的結構量:所有通到這個終點的路徑中,經過最多比較器的那一條。ABC 印出的路徑清單沒有採用:它在某些閘會走到不是最晚到達的那個輸入(例如 MUX 的資料輸入,而真正最晚到的是來自比較器的選擇訊號),所以清單上的元件與起點不可靠;`synth.csv` 的 `abc_trace_start` 欄只供除錯。
 
-| 組態 | W | 延遲 (ns) | 起點 | 終點 | 兩點間最多串接的 CAE 級數 |
-| --- | --- | --- | --- | --- | --- |
-| k1 | 8 | 0.3041 | `in_data_q[31] (register output)` | `u_net.g_stg[1].d_cmb[16] (register input)` | 1 |
-| k1 | 16 | 0.4205 | `in_data_q[14] (register output)` | `u_net.g_stg[1].d_cmb[0] (register input)` | 1 |
-| k1 | 32 | 0.4653 | `in_data_q[23] (register output)` | `u_net.g_stg[1].d_cmb[0] (register input)` | 1 |
-| k2 | 8 | 0.643 | `in_data_q[51] (register output)` | `u_net.g_stg[2].d_cmb[32] (register input)` | 2 |
-| k2 | 16 | 0.8629 | `in_data_q[14] (register output)` | `u_net.g_stg[2].d_cmb[0] (register input)` | 2 |
-| k2 | 32 | 0.926 | `u_net.g_stg[4].d_out[23] (register output)` | `u_net.g_stg[6].d_cmb[42] (register input)` | 2 |
-| k3 | 8 | 1.0586 | `in_data_q[19] (register output)` | `u_net.g_stg[3].d_cmb[0] (register input)` | 3 |
-| k3 | 16 | 1.3062 | `u_net.g_stg[3].d_out[14] (register output)` | `u_net.g_stg[6].d_cmb[0] (register input)` | 3 |
-| k3 | 32 | 1.4607 | `u_net.g_stg[3].d_out[87] (register output)` | `u_net.g_stg[6].d_cmb[64] (register input)` | 3 |
+| 組態 | W | 延遲 (ns) | 終點 | 終點之前最多串接的 CAE 級數(理論 / 實際) |
+| --- | --- | --- | --- | --- |
+| k1 | 8 | 0.3041 | `u_net.g_stg[1].d_cmb[16] (register input)` | 1 / 1 |
+| k1 | 16 | 0.4205 | `u_net.g_stg[1].d_cmb[0] (register input)` | 1 / 1 |
+| k1 | 32 | 0.4653 | `u_net.g_stg[1].d_cmb[0] (register input)` | 1 / 1 |
+| k2 | 8 | 0.643 | `u_net.g_stg[2].d_cmb[32] (register input)` | 2 / 2 |
+| k2 | 16 | 0.8629 | `u_net.g_stg[2].d_cmb[0] (register input)` | 2 / 2 |
+| k2 | 32 | 0.926 | `u_net.g_stg[6].d_cmb[42] (register input)` | 2 / 2 |
+| k3 | 8 | 1.0586 | `u_net.g_stg[3].d_cmb[0] (register input)` | 3 / 3 |
+| k3 | 16 | 1.3062 | `u_net.g_stg[6].d_cmb[0] (register input)` | 3 / 3 |
+| k3 | 32 | 1.4607 | `u_net.g_stg[6].d_cmb[64] (register input)` | 3 / 3 |
 
 ## 理論值與實際值不一致之處
 

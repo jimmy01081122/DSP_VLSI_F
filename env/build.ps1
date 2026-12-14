@@ -4,12 +4,14 @@
 param([switch]$Force)
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$image = ((Get-Content (Join-Path $here "image.conf")) -match '^IMAGE=') -replace '^IMAGE=', ''
+$conf = Get-Content (Join-Path $here "image.conf")
+$image = ($conf -match '^IMAGE=') -replace '^IMAGE=', ''
+$platform = ($conf -match '^PLATFORM=') -replace '^PLATFORM=', ''
 
 docker version --format '{{.Server.Version}}' *> $null
 if ($LASTEXITCODE -ne 0) { Write-Error "The Docker daemon does not answer. Start Docker Desktop first."; exit 1 }
 
-$extra = @()
+$extra = @("--platform", "$platform")
 if ($Force) { $extra += "--no-cache" }
 else {
     docker image inspect $image *> $null

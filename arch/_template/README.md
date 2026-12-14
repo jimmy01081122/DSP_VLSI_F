@@ -43,7 +43,15 @@
    env/run.sh python3 common/flow/diagram.py --arch <name>
    ```
 
-7. 結果出現在 `arch/<name>/results/`(CSV、JSON、log)與 `arch/<name>/docs/`(方塊圖)。把這兩個目錄連同原始碼一起 commit;`build/` 是暫存,不會進版本庫。
+   加上 `--arch` 時,共用基礎檢查與 `analysis/` 不會執行(最後一行會列出 not run 的步驟,這不算失敗);合併的 `results/metrics.csv` 仍會更新。
+
+7. 結果出現在 `arch/<name>/results/`(CSV、JSON、log)與 `arch/<name>/docs/`(方塊圖)。要 commit 之前,不加選項再跑一次完整流程,確認沒有影響到其他架構:
+
+   ```bash
+   env/run.sh python3 common/flow/run_all.py
+   ```
+
+   然後把 `arch/<name>/` 連同 `results/` 的變動一起 commit;`build/` 是暫存,不會進版本庫。
 
 8. 寫 `arch/<name>/README.md`:架構說明、方塊圖、理論值核對、已知限制。可以參考 `arch/pipelined/README.md`。
 

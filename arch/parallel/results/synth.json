@@ -59,6 +59,7 @@
  },
  "rows": [
   {
+   "abc_trace_start": "in_data_q[19] (register output)",
    "arch": "parallel",
    "area_cmp_um2": 1002.288,
    "area_mux_ctrl_um2": 922.222,
@@ -106,7 +107,6 @@
    "path_cmp_actual": 6,
    "path_cmp_theory": 6,
    "path_end": "net_data[0] (register input)",
-   "path_start": "in_data_q[19] (register output)",
    "problems": [],
    "status": "PASS",
    "variant": "base",
@@ -114,6 +114,7 @@
    "yosys_warnings": []
   },
   {
+   "abc_trace_start": "in_data_q[14] (register output)",
    "arch": "parallel",
    "area_cmp_um2": 1685.376,
    "area_mux_ctrl_um2": 1883.812,
@@ -162,7 +163,6 @@
    "path_cmp_actual": 6,
    "path_cmp_theory": 6,
    "path_end": "net_data[112] (register input)",
-   "path_start": "in_data_q[14] (register output)",
    "problems": [],
    "status": "PASS",
    "variant": "base",
@@ -170,6 +170,7 @@
    "yosys_warnings": []
   },
   {
+   "abc_trace_start": "in_data_q[23] (register output)",
    "arch": "parallel",
    "area_cmp_um2": 3587.808,
    "area_mux_ctrl_um2": 3852.478,
@@ -229,7 +230,6 @@
    "path_cmp_actual": 6,
    "path_cmp_theory": 6,
    "path_end": "net_data[9] (register input)",
-   "path_start": "in_data_q[23] (register output)",
    "problems": [],
    "status": "PASS",
    "variant": "base",

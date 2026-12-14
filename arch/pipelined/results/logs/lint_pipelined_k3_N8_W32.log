@@ -1,6 +1,6 @@
 $ verilator --lint-only -Wall --top-module bitonic_sorter_top -GN=8 -GPIPE_EVERY=3 -GW=32 common/rtl/cmp_gt.v common/rtl/cae.v common/rtl/bitonic_stage.v common/rtl/bitonic_net.v common/rtl/bitonic_sorter_top.v
 - V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
 - Verilator: Built from 0.073 MB sources in 7 modules, into 0.088 MB in 5 C++ files needing 0.000 MB
-- Verilator: Walltime 0.014 s (elab=0.003, cvt=0.008, bld=0.000); cpu 0.014 s on 1 threads; alloced 10.668 MB
+- Verilator: Walltime 0.015 s (elab=0.003, cvt=0.008, bld=0.000); cpu 0.015 s on 1 threads; alloced 10.664 MB
 
 $ iverilog -g2005 -Wall -Wno-timescale -tnull -s bitonic_sorter_top -P bitonic_sorter_top.N=8 -P bitonic_sorter_top.PIPE_EVERY=3 -P bitonic_sorter_top.W=32 common/rtl/cmp_gt.v common/rtl/cae.v common/rtl/bitonic_stage.v common/rtl/bitonic_net.v common/rtl/bitonic_sorter_top.v
