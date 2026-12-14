@@ -1,0 +1,9 @@
+# generated working files (logs that document a result are copied to
+# arch/<name>/results/ and results/ by the flow scripts)
+build/
+__pycache__/
+*.pyc
+*.vcd
+*.fst
+obj_dir/
+.DS_Store

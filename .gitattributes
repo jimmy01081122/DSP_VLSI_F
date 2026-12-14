@@ -1,0 +1,9 @@
+# Every text file is checked out with LF line endings, also on Windows:
+# the scripts and the Verilog sources are used inside a Linux container.
+* text=auto eol=lf
+*.png binary
+*.lib text eol=lf
+*.ps1 text eol=crlf
+# third-party files are stored byte for byte (their SHA-256 is checked)
+lib/nangate45/NangateOpenCellLibrary_typical.lib -text
+lib/nangate45/LICENSE -text
