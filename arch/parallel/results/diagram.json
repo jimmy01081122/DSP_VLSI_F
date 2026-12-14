@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "control_cells": {},
+   "edges": 13,
+   "nodes": {
+    "block": 6,
+    "const": 1,
+    "in": 2,
+    "out": 3,
+    "reg": 4
+   },
+   "png": "arch/parallel/docs/block_base_N8_W16.png",
+   "problems": [],
+   "register_bits": 258,
+   "status": "PASS",
+   "svg": "arch/parallel/docs/block_base_N8_W16.svg",
+   "tag": "parallel_base_N8_W16"
+  }
+ ]
+}

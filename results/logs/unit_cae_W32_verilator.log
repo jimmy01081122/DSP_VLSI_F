@@ -1,0 +1,18 @@
+$ verilator --binary --timing -Wall -Wno-fatal -Wno-TIMESCALEMOD --build-jobs 2 --top-module tb_cae -GW=32 -GNRAND=20000 -Mdir build/unit/cae_W32/obj_dir -o tb common/rtl/cmp_gt.v common/rtl/cae.v common/rtl/cae_dir.v common/tb/tb_cae.sv
+%Warning-WIDTHEXPAND: common/tb/tb_cae.sv:97:104: Operator MODDIV expects 32 bits on the LHS, but LHS's SEL generates 9 bits.
+                                                : ... note: In instance 'tb_cae'
+   97 |                     7:       check_pair(rnd[W-1:0], rnd[W-1:0] ^ ({{(W-1){1'b0}}, 1'b1} << (rnd[40:32] % W)));
+      |                                                                                                        ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.032
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.058 MB sources in 5 modules, into 0.514 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 8.470 s (elab=0.001, cvt=0.039, bld=8.419); cpu 0.052 s on 2 threads; alloced 13.969 MB
+$ build/unit/cae_W32/obj_dir/tb
+TB_CONFIG W=32 NRAND=20000
+TB_COUNTS pairs=20100 checks=40200 fail=0
+TB_RESULT PASS pass=40200 fail=0
+- common/tb/tb_cae.sv:107: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 40us; walltime 0.007 s; speed 5.512 ms/s
+- Verilator: cpu 0.007 s on 1 threads; alloced 89 MB

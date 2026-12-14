@@ -1,0 +1,55 @@
+{
+ "rows": [
+  {
+   "control_cells": {},
+   "edges": 23,
+   "nodes": {
+    "block": 6,
+    "const": 1,
+    "in": 2,
+    "out": 3,
+    "reg": 14
+   },
+   "png": "arch/pipelined/docs/block_k1_N8_W16.png",
+   "problems": [],
+   "register_bits": 903,
+   "status": "PASS",
+   "svg": "arch/pipelined/docs/block_k1_N8_W16.svg",
+   "tag": "pipelined_k1_N8_W16"
+  },
+  {
+   "control_cells": {},
+   "edges": 17,
+   "nodes": {
+    "block": 6,
+    "const": 1,
+    "in": 2,
+    "out": 3,
+    "reg": 8
+   },
+   "png": "arch/pipelined/docs/block_k2_N8_W16.png",
+   "problems": [],
+   "register_bits": 516,
+   "status": "PASS",
+   "svg": "arch/pipelined/docs/block_k2_N8_W16.svg",
+   "tag": "pipelined_k2_N8_W16"
+  },
+  {
+   "control_cells": {},
+   "edges": 15,
+   "nodes": {
+    "block": 6,
+    "const": 1,
+    "in": 2,
+    "out": 3,
+    "reg": 6
+   },
+   "png": "arch/pipelined/docs/block_k3_N8_W16.png",
+   "problems": [],
+   "register_bits": 387,
+   "status": "PASS",
+   "svg": "arch/pipelined/docs/block_k3_N8_W16.svg",
+   "tag": "pipelined_k3_N8_W16"
+  }
+ ]
+}

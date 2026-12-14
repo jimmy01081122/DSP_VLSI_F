@@ -1,0 +1,4 @@
+category,arch,variant,n,w,area_um2,ge,area_reg_um2,area_cmp_um2,area_mux_ctrl_um2,cae_theory,cae_actual,ff_bits_theory,ff_bits_actual,crit_delay_ns,latency_cycles_theory,latency_cycles_actual,cycles_per_set_theory,cycles_per_set_actual,throughput_per_cycle,throughput_per_ns,area_time_um2_ns,sim_status,synth_status,notes
+1,parallel,base,8,8,2512.37,3148.3,587.86,1002.288,922.222,24,24,130,130,2.2598,2,2,1,1,8,3.5401,5677.45,PASS,PASS,
+1,parallel,base,8,16,4735.864,5934.7,1166.676,1685.376,1883.812,24,24,258,258,2.7142,2,2,1,1,8,2.9475,12854.08,PASS,PASS,
+1,parallel,base,8,32,9764.594,12236.3,2324.308,3587.808,3852.478,24,24,514,514,2.9072,2,2,1,1,8,2.7518,28387.63,PASS,PASS,

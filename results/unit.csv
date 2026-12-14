@@ -1,0 +1,14 @@
+test,w,simulator,status,pairs,checks,fail,same_as_icarus,problems,log
+reference model self-check,,python,PASS,,,,,,results/logs/unit_model.log
+cae + cae_dir,4,icarus,PASS,256,512,0,yes,,results/logs/unit_cae_W4_icarus.log
+cae + cae_dir,4,verilator,PASS,256,512,0,yes,,results/logs/unit_cae_W4_verilator.log
+cae + cae_dir,8,icarus,PASS,20100,40200,0,yes,,results/logs/unit_cae_W8_icarus.log
+cae + cae_dir,8,verilator,PASS,20100,40200,0,yes,,results/logs/unit_cae_W8_verilator.log
+cae + cae_dir,16,icarus,PASS,20100,40200,0,yes,,results/logs/unit_cae_W16_icarus.log
+cae + cae_dir,16,verilator,PASS,20100,40200,0,yes,,results/logs/unit_cae_W16_verilator.log
+cae + cae_dir,32,icarus,PASS,20100,40200,0,yes,,results/logs/unit_cae_W32_icarus.log
+cae + cae_dir,32,verilator,PASS,20100,40200,0,yes,,results/logs/unit_cae_W32_verilator.log
+lint cmp_gt W=16,,verilator,PASS,,,,,,results/logs/unit_lint_cmp_gt_W16.log
+lint cae W=16 ASCEND=1,,verilator,PASS,,,,,,results/logs/unit_lint_cae_W16_ASCEND1.log
+lint cae W=16 ASCEND=0,,verilator,PASS,,,,,,results/logs/unit_lint_cae_W16_ASCEND0.log
+lint cae_dir W=16,,verilator,PASS,,,,,,results/logs/unit_lint_cae_dir_W16.log

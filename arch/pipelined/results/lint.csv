@@ -1,0 +1,10 @@
+arch,variant,n,w,status,verilator_warnings,icarus_warnings,waived,problems,log
+pipelined,k1,8,8,PASS,0,0,,,arch/pipelined/results/logs/lint_pipelined_k1_N8_W8.log
+pipelined,k1,8,16,PASS,0,0,,,arch/pipelined/results/logs/lint_pipelined_k1_N8_W16.log
+pipelined,k1,8,32,PASS,0,0,,,arch/pipelined/results/logs/lint_pipelined_k1_N8_W32.log
+pipelined,k2,8,8,PASS,0,0,,,arch/pipelined/results/logs/lint_pipelined_k2_N8_W8.log
+pipelined,k2,8,16,PASS,0,0,,,arch/pipelined/results/logs/lint_pipelined_k2_N8_W16.log
+pipelined,k2,8,32,PASS,0,0,,,arch/pipelined/results/logs/lint_pipelined_k2_N8_W32.log
+pipelined,k3,8,8,PASS,0,0,,,arch/pipelined/results/logs/lint_pipelined_k3_N8_W8.log
+pipelined,k3,8,16,PASS,0,0,,,arch/pipelined/results/logs/lint_pipelined_k3_N8_W16.log
+pipelined,k3,8,32,PASS,0,0,,,arch/pipelined/results/logs/lint_pipelined_k3_N8_W32.log

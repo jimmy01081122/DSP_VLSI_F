@@ -1,0 +1,6 @@
+$ iverilog -g2012 -Wall -Wno-timescale -o build/unit/cae_W8/tb.vvp -P tb_cae.W=8 -P tb_cae.NRAND=20000 -s tb_cae common/rtl/cmp_gt.v common/rtl/cae.v common/rtl/cae_dir.v common/tb/tb_cae.sv
+$ vvp -n build/unit/cae_W8/tb.vvp
+TB_CONFIG W=8 NRAND=20000
+TB_COUNTS pairs=20100 checks=40200 fail=0
+TB_RESULT PASS pass=40200 fail=0
+common/tb/tb_cae.sv:107: $finish called at 40200000 (1ps)

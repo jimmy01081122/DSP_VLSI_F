@@ -1,0 +1,43 @@
+$ verilator --binary --timing -Wall -Wno-fatal -Wno-TIMESCALEMOD -Wno-BLKSEQ --build-jobs 2 --top-module tb_sorter -GN=8 -GW=16 -GP=0 -Mdir build/sim/parallel_base_N8_W16/obj_dir -o tb common/rtl/cmp_gt.v common/rtl/cae.v common/rtl/bitonic_stage.v common/rtl/bitonic_net.v common/rtl/bitonic_sorter_top.v arch/parallel/tb/dut_adapter.sv common/tb/tb_sorter.sv
+%Warning-UNUSEDPARAM: arch/parallel/tb/dut_adapter.sv:15:23: Parameter is not used: 'P'
+                                                           : ... note: In instance 'tb_sorter.u_dut'
+   15 |     parameter integer P = 0
+      |                       ^
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.032
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: common/rtl/bitonic_net.v:28:27: Signal is not used: 'clk'
+                                                     : ... note: In instance 'tb_sorter.u_dut.u_top.u_net'
+   28 |     input  wire           clk,
+      |                           ^~~
+%Warning-UNUSEDSIGNAL: common/rtl/bitonic_net.v:29:27: Signal is not used: 'rst'
+                                                     : ... note: In instance 'tb_sorter.u_dut.u_top.u_net'
+   29 |     input  wire           rst,
+      |                           ^~~
+python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtb_sorter.cpp Vtb_sorter___024root__DepSet_h09acef5d__0.cpp Vtb_sorter___024root__DepSet_h4476da6f__0.cpp Vtb_sorter__main.cpp Vtb_sorter__ConstPool_0.cpp Vtb_sorter___024root__Slow.cpp Vtb_sorter___024root__DepSet_h09acef5d__0__Slow.cpp Vtb_sorter___024root__DepSet_h4476da6f__0__Slow.cpp Vtb_sorter__Syms.cpp > Vtb_sorter__ALL.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.129 MB sources in 9 modules, into 0.229 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 2.630 s (elab=0.004, cvt=0.018, bld=2.601); cpu 0.029 s on 2 threads; alloced 11.875 MB
+$ build/sim/parallel_base_N8_W16/obj_dir/tb +STIM=build/vec/N8_W16/stim.txt +GOLD=build/vec/N8_W16/golden.txt
+TB_CONFIG N=8 W=16 P=0 S=6
+TB_STAGE s=1 cyc=11 got=00010005000600020004000800070003 exp=00010005000600020004000800070003 OK
+TB_STAGE s=2 cyc=11 got=00010002000600050007000800040003 exp=00010002000600050007000800040003 OK
+TB_STAGE s=3 cyc=11 got=00010002000500060008000700040003 exp=00010002000500060008000700040003 OK
+TB_STAGE s=4 cyc=11 got=00080007000500060001000200040003 exp=00080007000500060001000200040003 OK
+TB_STAGE s=5 cyc=11 got=00080007000500060004000300010002 exp=00080007000500060004000300010002 OK
+TB_STAGE s=6 cyc=11 got=00080007000600050004000300020001 exp=00080007000600050004000300020001 OK
+TB_CAT id=0 sent=1 pass=1 fail=0 flushed=0
+TB_CAT id=1 sent=40320 pass=40320 fail=0 flushed=0
+TB_CAT id=2 sent=256 pass=256 fail=0 flushed=0
+TB_CAT id=3 sent=2000 pass=2000 fail=0 flushed=0
+TB_CAT id=4 sent=92 pass=92 fail=0 flushed=0
+TB_CAT id=5 sent=1000 pass=1000 fail=0 flushed=0
+TB_CAT id=6 sent=96 pass=93 fail=0 flushed=3
+TB_GOLDEN stages=6 seen_once=6 ok=6 bad=0
+TB_LATENCY min=2 max=2
+TB_INTERVAL min=1 max=1 count=43041
+TB_COUNTS accepted=43765 checked=43762 flushed=3 unexpected=0 leftover=0 xerr=0 overflow=0 timeout=0 cycles=47589
+TB_RESULT PASS pass=43762 fail=0
+- common/tb/tb_sorter.sv:392: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 476us; walltime 0.184 s; speed 2.547 ms/s
+- Verilator: cpu 0.187 s on 1 threads; alloced 89 MB

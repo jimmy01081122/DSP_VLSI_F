@@ -1,0 +1,12 @@
+step,status,exit_status,command
+unit,PASS,0,python3 common/flow/unit.py
+lint parallel,PASS,0,python3 common/flow/lint.py --arch parallel
+lint pipelined,PASS,0,python3 common/flow/lint.py --arch pipelined
+sim parallel,PASS,0,python3 common/flow/sim.py --arch parallel
+sim pipelined,PASS,0,python3 common/flow/sim.py --arch pipelined
+synth parallel,PASS,0,python3 common/flow/synth.py --arch parallel
+synth pipelined,PASS,0,python3 common/flow/synth.py --arch pipelined
+metrics,PASS,0,python3 common/flow/metrics.py --all
+diagram parallel,PASS,0,python3 common/flow/diagram.py --arch parallel
+diagram pipelined,PASS,0,python3 common/flow/diagram.py --arch pipelined
+analysis granularity,PASS,0,python3 analysis/granularity.py

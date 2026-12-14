@@ -1,0 +1,55 @@
+$ yosys-abc -c read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/parallel_base_N8_W32/sta.blif; topo; stime -p
+ABC command line: "read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/parallel_base_N8_W32/sta.blif; topo; stime -p".
+
+Library "NangateOpenCellLibrary" from "lib/nangate45/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.05 sec
+Warning: Detected 2 multi-output gates (for example, "FA_X1").
+WireLoad = "none"  [1;33mGates =   4948[0m ( 25.7 %)   [1;32mCap =  4.2 ff[0m ( 16.5 %)   [1;36mArea =     7440.29[0m ( 65.5 %)   [1;35mDelay =  2907.19 ps[0m  ( 35.7 %)               
+Path  0 --     638 : 0    5 pi        A =   0.00  Df =  25.0   -9.5 ps  S =  25.4 ps  Cin =  0.0 ff  Cout =   9.9 ff  Cmax =   0.0 ff  G =    0  
+Path  1 --    2225 : 2    1 XNOR2_X2  A =   2.66  Df =  69.1  -15.7 ps  S =  18.2 ps  Cin =  4.3 ff  Cout =   3.2 ff  Cmax =  52.0 ff  G =   71  
+Path  2 --    2227 : 4    2 OAI211_X2 A =   2.39  Df =  95.4  -10.9 ps  S =  24.1 ps  Cin =  3.1 ff  Cout =   4.6 ff  Cmax =  50.8 ff  G =  148  
+Path  3 --    2231 : 4    2 AOI211_X2 A =   2.39  Df = 160.6  -46.2 ps  S =  42.3 ps  Cin =  3.1 ff  Cout =   4.9 ff  Cmax =  29.0 ff  G =  148  
+Path  4 --    2232 : 3    1 OAI21_X2  A =   1.86  Df = 189.6  -49.2 ps  S =  24.5 ps  Cin =  3.1 ff  Cout =   6.0 ff  Cmax =  52.1 ff  G =  191  
+Path  5 --    2233 : 4    2 NOR4_X4   A =   4.79  Df = 263.7 -102.8 ps  S =  34.8 ps  Cin =  5.8 ff  Cout =   3.3 ff  Cmax =  41.5 ff  G =   54  
+Path  6 --    2298 : 3    1 OAI21_X1  A =   1.06  Df = 287.5  -94.5 ps  S =  18.3 ps  Cin =  1.6 ff  Cout =   1.7 ff  Cmax =  26.1 ff  G =  101  
+Path  7 --    2331 : 4    1 AOI22_X1  A =   1.33  Df = 344.4  -43.9 ps  S =  47.5 ps  Cin =  1.6 ff  Cout =   6.6 ff  Cmax =  24.6 ff  G =  393  
+Path  8 --    2332 : 1   10 BUF_X8    A =   3.46  Df = 394.5  -51.5 ps  S =  26.8 ps  Cin =  6.2 ff  Cout =  82.1 ff  Cmax = 484.0 ff  G = 1253  
+Path  9 --    2361 : 1   10 BUF_X16   A =   6.65  Df = 419.7  -50.0 ps  S =   6.7 ps  Cin = 11.7 ff  Cout =  19.2 ff  Cmax = 965.6 ff  G =  159  
+Path 10 --    2396 : 3    5 MUX2_X1   A =   1.86  Df = 488.9  -46.7 ps  S =  26.4 ps  Cin =  1.2 ff  Cout =   9.9 ff  Cmax =  60.5 ff  G =  772  
+Path 11 --    2397 : 4    2 OAI211_X2 A =   2.39  Df = 565.4  -46.6 ps  S =  24.1 ps  Cin =  3.1 ff  Cout =   4.6 ff  Cmax =  50.8 ff  G =  148  
+Path 12 --    2403 : 4    2 AOI211_X2 A =   2.39  Df = 595.3  -10.8 ps  S =  42.3 ps  Cin =  3.1 ff  Cout =   4.9 ff  Cmax =  29.0 ff  G =  148  
+Path 13 --    2404 : 3    1 OAI21_X2  A =   1.86  Df = 624.3  -13.8 ps  S =  24.5 ps  Cin =  3.1 ff  Cout =   6.0 ff  Cmax =  52.1 ff  G =  191  
+Path 14 --    2405 : 4    2 NOR4_X4   A =   4.79  Df = 698.4  -73.9 ps  S =  34.8 ps  Cin =  5.8 ff  Cout =   3.3 ff  Cmax =  41.5 ff  G =   54  
+Path 15 --    2508 : 3    1 OAI21_X1  A =   1.06  Df = 722.1  -59.1 ps  S =  18.3 ps  Cin =  1.6 ff  Cout =   1.7 ff  Cmax =  26.1 ff  G =  101  
+Path 16 --    2541 : 4    1 AOI22_X1  A =   1.33  Df = 752.3  -28.6 ps  S =  23.1 ps  Cin =  1.6 ff  Cout =   1.4 ff  Cmax =  24.6 ff  G =   83  
+Path 17 --    2542 : 1   10 CLKBUF_X2 A =   1.06  Df = 799.9  -29.9 ps  S =  20.7 ps  Cin =  1.3 ff  Cout =  15.4 ff  Cmax = 121.5 ff  G = 1121  
+Path 18 --    2773 : 1   10 BUF_X1    A =   0.80  Df = 885.2  -51.2 ps  S =  62.7 ps  Cin =  0.9 ff  Cout =  26.2 ff  Cmax =  60.7 ff  G = 2782  
+Path 19 --    2808 : 3    5 MUX2_X2   A =   2.39  Df = 975.9  -57.0 ps  S =  16.5 ps  Cin =  1.9 ff  Cout =   9.9 ff  Cmax = 120.8 ff  G =  498  
+Path 20 --    3916 : 3    5 MUX2_X2   A =   2.39  Df =1465.1  -72.6 ps  S =  16.5 ps  Cin =  1.9 ff  Cout =   9.9 ff  Cmax = 120.8 ff  G =  498  
+Path 21 --    3917 : 4    2 OAI211_X2 A =   2.39  Df =1533.1  -41.4 ps  S =  24.1 ps  Cin =  3.1 ff  Cout =   4.6 ff  Cmax =  50.8 ff  G =  148  
+Path 22 --    3923 : 4    2 AOI211_X2 A =   2.39  Df =1567.5  -15.4 ps  S =  42.3 ps  Cin =  3.1 ff  Cout =   4.9 ff  Cmax =  29.0 ff  G =  148  
+Path 23 --    3924 : 3    1 OAI21_X2  A =   1.86  Df =1596.5  -18.4 ps  S =  24.5 ps  Cin =  3.1 ff  Cout =   6.0 ff  Cmax =  52.1 ff  G =  191  
+Path 24 --    3925 : 4    2 NOR4_X4   A =   4.79  Df =1670.6  -78.4 ps  S =  34.8 ps  Cin =  5.8 ff  Cout =   3.3 ff  Cmax =  41.5 ff  G =   54  
+Path 25 --    4028 : 3    1 OAI21_X1  A =   1.06  Df =1694.4  -59.7 ps  S =  18.3 ps  Cin =  1.6 ff  Cout =   1.7 ff  Cmax =  26.1 ff  G =  101  
+Path 26 --    4061 : 4    1 AOI22_X1  A =   1.33  Df =1734.9  -34.3 ps  S =  32.5 ps  Cin =  1.6 ff  Cout =   3.4 ff  Cmax =  24.6 ff  G =  203  
+Path 27 --    4062 : 1   10 BUF_X4    A =   1.86  Df =1768.8  -34.8 ps  S =  14.0 ps  Cin =  3.2 ff  Cout =  18.8 ff  Cmax = 242.3 ff  G =  565  
+Path 28 --    4715 : 1   10 BUF_X1    A =   0.80  Df =1852.2  -60.0 ps  S =  62.7 ps  Cin =  0.9 ff  Cout =  26.2 ff  Cmax =  60.7 ff  G = 2782  
+Path 29 --    4745 : 3    5 MUX2_X2   A =   2.39  Df =1943.2  -66.3 ps  S =  16.7 ps  Cin =  1.9 ff  Cout =  10.1 ff  Cmax = 120.8 ff  G =  496  
+Path 30 --    4746 : 4    1 OAI22_X1  A =   1.33  Df =1969.7   -1.1 ps  S =  38.1 ps  Cin =  1.6 ff  Cout =   3.4 ff  Cmax =  23.2 ff  G =  206  
+Path 31 --    4747 : 4    2 AOI211_X2 A =   2.39  Df =2040.2  -50.7 ps  S =  42.3 ps  Cin =  3.1 ff  Cout =   4.9 ff  Cmax =  29.0 ff  G =  148  
+Path 32 --    4748 : 3    1 OAI21_X2  A =   1.86  Df =2069.2  -53.7 ps  S =  24.5 ps  Cin =  3.1 ff  Cout =   6.0 ff  Cmax =  52.1 ff  G =  191  
+Path 33 --    4749 : 4    2 NOR4_X4   A =   4.79  Df =2143.4  -62.4 ps  S =  34.8 ps  Cin =  5.8 ff  Cout =   3.3 ff  Cmax =  41.5 ff  G =   54  
+Path 34 --    4848 : 3    1 OAI21_X1  A =   1.06  Df =2167.1  -57.2 ps  S =  18.3 ps  Cin =  1.6 ff  Cout =   1.7 ff  Cmax =  26.1 ff  G =  101  
+Path 35 --    4881 : 4    1 AOI22_X1  A =   1.33  Df =2207.6  -34.3 ps  S =  32.5 ps  Cin =  1.6 ff  Cout =   3.4 ff  Cmax =  24.6 ff  G =  203  
+Path 36 --    4882 : 1   10 BUF_X4    A =   1.86  Df =2240.1  -34.1 ps  S =  12.6 ps  Cin =  3.2 ff  Cout =  16.3 ff  Cmax = 242.3 ff  G =  494  
+Path 37 --    6707 : 1   10 BUF_X1    A =   0.80  Df =2322.9  -59.0 ps  S =  62.7 ps  Cin =  0.9 ff  Cout =  26.2 ff  Cmax =  60.7 ff  G = 2782  
+Path 38 --    6768 : 3    5 MUX2_X2   A =   2.39  Df =2413.6  -64.8 ps  S =  16.5 ps  Cin =  1.9 ff  Cout =   9.9 ff  Cmax = 120.8 ff  G =  498  
+Path 39 --    6769 : 4    2 OAI211_X2 A =   2.39  Df =2481.6  -41.4 ps  S =  24.1 ps  Cin =  3.1 ff  Cout =   4.6 ff  Cmax =  50.8 ff  G =  148  
+Path 40 --    6775 : 4    2 AOI211_X2 A =   2.39  Df =2516.0  -15.4 ps  S =  42.3 ps  Cin =  3.1 ff  Cout =   4.9 ff  Cmax =  29.0 ff  G =  148  
+Path 41 --    6776 : 3    1 OAI21_X2  A =   1.86  Df =2545.0  -18.4 ps  S =  24.5 ps  Cin =  3.1 ff  Cout =   6.0 ff  Cmax =  52.1 ff  G =  191  
+Path 42 --    6777 : 4    2 NOR4_X4   A =   4.79  Df =2619.1  -68.3 ps  S =  34.8 ps  Cin =  5.8 ff  Cout =   3.3 ff  Cmax =  41.5 ff  G =   54  
+Path 43 --    6874 : 3    1 OAI21_X1  A =   1.06  Df =2642.9  -59.7 ps  S =  18.3 ps  Cin =  1.6 ff  Cout =   1.7 ff  Cmax =  26.1 ff  G =  101  
+Path 44 --    6907 : 4    1 AOI22_X1  A =   1.33  Df =2670.8  -27.3 ps  S =  21.0 ps  Cin =  1.6 ff  Cout =   1.0 ff  Cmax =  24.6 ff  G =   58  
+Path 45 --    6908 : 1   10 BUF_X1    A =   0.80  Df =2726.1  -36.9 ps  S =  34.2 ps  Cin =  0.9 ff  Cout =  13.8 ff  Cmax =  60.7 ff  G = 1438  
+Path 46 --    6919 : 1   10 CLKBUF_X1 A =   0.80  Df =2824.9  -39.2 ps  S =  62.6 ps  Cin =  0.7 ff  Cout =  26.2 ff  Cmax =  60.7 ff  G = 3479  
+Path 47 --    6920 : 3    1 MUX2_X2   A =   2.39  Df =2907.2  -38.8 ps  S =  11.3 ps  Cin =  1.9 ff  Cout =   3.9 ff  Cmax = 120.8 ff  G =  203  
+Start-point = pi0637.  End-point = po689.

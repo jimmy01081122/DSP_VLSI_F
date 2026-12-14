@@ -1,0 +1,10 @@
+arch,variant,n,w,area_um2,area_flat_um2,area_flat_vs_official_pct,crit_delay_ns,crit_delay_flat_ns,delay_flat_vs_official_pct,flat_delay_abc_in_synthesis_ns,flat_delay_stime_on_netlist_ns,stime_method_check
+pipelined,k1,8,8,3912.594,3502.422,-10.48,0.3041,0.4286,40.94,0.4286,0.4286,PASS
+pipelined,k1,8,16,7387.618,7053.788,-4.52,0.4205,0.4811,14.4,0.4811,0.4811,PASS
+pipelined,k1,8,32,15173.97,14194.558,-6.45,0.4653,0.5748,23.53,0.5748,0.5748,PASS
+pipelined,k2,8,8,2984.52,2873.598,-3.72,0.643,0.7224,12.34,0.7224,0.7224,PASS
+pipelined,k2,8,16,5643.19,5739.748,1.71,0.8629,0.9239,7.07,0.9239,0.9239,PASS
+pipelined,k2,8,32,11331.6,11468.324,1.21,0.926,0.9734,5.12,0.9734,0.9734,PASS
+pipelined,k3,8,8,2747.514,2641.38,-3.86,1.0586,1.1101,4.86,1.1101,1.1101,PASS
+pipelined,k3,8,16,4990.692,5099.486,2.18,1.3062,1.2986,-0.58,1.2986,1.2986,PASS
+pipelined,k3,8,32,10864.504,10784.97,-0.73,1.4607,1.4725,0.81,1.4725,1.4725,PASS

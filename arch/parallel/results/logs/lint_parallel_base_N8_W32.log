@@ -1,0 +1,14 @@
+$ verilator --lint-only -Wall --top-module bitonic_sorter_top -GN=8 -GPIPE_EVERY=0 -GW=32 common/rtl/cmp_gt.v common/rtl/cae.v common/rtl/bitonic_stage.v common/rtl/bitonic_net.v common/rtl/bitonic_sorter_top.v
+%Warning-UNUSEDSIGNAL: common/rtl/bitonic_net.v:28:27: Signal is not used: 'clk'
+                                                     : ... note: In instance 'bitonic_sorter_top.u_net'
+   28 |     input  wire           clk,
+      |                           ^~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.032
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: common/rtl/bitonic_net.v:29:27: Signal is not used: 'rst'
+                                                     : ... note: In instance 'bitonic_sorter_top.u_net'
+   29 |     input  wire           rst,
+      |                           ^~~
+%Error: Exiting due to 2 warning(s)
+
+$ iverilog -g2005 -Wall -Wno-timescale -tnull -s bitonic_sorter_top -P bitonic_sorter_top.N=8 -P bitonic_sorter_top.PIPE_EVERY=0 -P bitonic_sorter_top.W=32 common/rtl/cmp_gt.v common/rtl/cae.v common/rtl/bitonic_stage.v common/rtl/bitonic_net.v common/rtl/bitonic_sorter_top.v

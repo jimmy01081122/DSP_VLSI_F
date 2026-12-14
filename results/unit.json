@@ -1,0 +1,144 @@
+{
+ "rows": [
+  {
+   "log": "results/logs/unit_model.log",
+   "problems": [],
+   "simulator": "python",
+   "status": "PASS",
+   "test": "reference model self-check"
+  },
+  {
+   "checks": 512,
+   "fail": 0,
+   "log": "results/logs/unit_cae_W4_icarus.log",
+   "pairs": 256,
+   "problems": [],
+   "same_as_icarus": true,
+   "simulator": "icarus",
+   "status": "PASS",
+   "test": "cae + cae_dir",
+   "w": 4
+  },
+  {
+   "checks": 512,
+   "fail": 0,
+   "log": "results/logs/unit_cae_W4_verilator.log",
+   "pairs": 256,
+   "problems": [],
+   "same_as_icarus": true,
+   "simulator": "verilator",
+   "status": "PASS",
+   "test": "cae + cae_dir",
+   "w": 4
+  },
+  {
+   "checks": 40200,
+   "fail": 0,
+   "log": "results/logs/unit_cae_W8_icarus.log",
+   "pairs": 20100,
+   "problems": [],
+   "same_as_icarus": true,
+   "simulator": "icarus",
+   "status": "PASS",
+   "test": "cae + cae_dir",
+   "w": 8
+  },
+  {
+   "checks": 40200,
+   "fail": 0,
+   "log": "results/logs/unit_cae_W8_verilator.log",
+   "pairs": 20100,
+   "problems": [],
+   "same_as_icarus": true,
+   "simulator": "verilator",
+   "status": "PASS",
+   "test": "cae + cae_dir",
+   "w": 8
+  },
+  {
+   "checks": 40200,
+   "fail": 0,
+   "log": "results/logs/unit_cae_W16_icarus.log",
+   "pairs": 20100,
+   "problems": [],
+   "same_as_icarus": true,
+   "simulator": "icarus",
+   "status": "PASS",
+   "test": "cae + cae_dir",
+   "w": 16
+  },
+  {
+   "checks": 40200,
+   "fail": 0,
+   "log": "results/logs/unit_cae_W16_verilator.log",
+   "pairs": 20100,
+   "problems": [],
+   "same_as_icarus": true,
+   "simulator": "verilator",
+   "status": "PASS",
+   "test": "cae + cae_dir",
+   "w": 16
+  },
+  {
+   "checks": 40200,
+   "fail": 0,
+   "log": "results/logs/unit_cae_W32_icarus.log",
+   "pairs": 20100,
+   "problems": [],
+   "same_as_icarus": true,
+   "simulator": "icarus",
+   "status": "PASS",
+   "test": "cae + cae_dir",
+   "w": 32
+  },
+  {
+   "checks": 40200,
+   "fail": 0,
+   "log": "results/logs/unit_cae_W32_verilator.log",
+   "pairs": 20100,
+   "problems": [],
+   "same_as_icarus": true,
+   "simulator": "verilator",
+   "status": "PASS",
+   "test": "cae + cae_dir",
+   "w": 32
+  },
+  {
+   "log": "results/logs/unit_lint_cmp_gt_W16.log",
+   "problems": [],
+   "simulator": "verilator",
+   "status": "PASS",
+   "test": "lint cmp_gt W=16"
+  },
+  {
+   "log": "results/logs/unit_lint_cae_W16_ASCEND1.log",
+   "problems": [],
+   "simulator": "verilator",
+   "status": "PASS",
+   "test": "lint cae W=16 ASCEND=1"
+  },
+  {
+   "log": "results/logs/unit_lint_cae_W16_ASCEND0.log",
+   "problems": [],
+   "simulator": "verilator",
+   "status": "PASS",
+   "test": "lint cae W=16 ASCEND=0"
+  },
+  {
+   "log": "results/logs/unit_lint_cae_dir_W16.log",
+   "problems": [],
+   "simulator": "verilator",
+   "status": "PASS",
+   "test": "lint cae_dir W=16"
+  }
+ ],
+ "tools": {
+  "abc": "UC Berkeley, ABC 1.01 (compiled May  4 2025 16:37:33)",
+  "graphviz": "dot - graphviz version 2.42.4 (0)",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "python": "Python 3.13.5",
+  "rsvg-convert": "rsvg-convert version 2.60.0",
+  "verilator": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+ }
+}

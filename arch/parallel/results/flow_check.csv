@@ -1,0 +1,4 @@
+arch,variant,n,w,area_um2,area_flat_um2,area_flat_vs_official_pct,crit_delay_ns,crit_delay_flat_ns,delay_flat_vs_official_pct,flat_delay_abc_in_synthesis_ns,flat_delay_stime_on_netlist_ns,stime_method_check
+parallel,base,8,8,2512.37,2566.634,2.16,2.2598,2.0452,-9.49,2.0452,2.0452,PASS
+parallel,base,8,16,4735.864,4920.468,3.9,2.7142,2.4531,-9.62,2.4531,2.4531,PASS
+parallel,base,8,32,9764.594,10246.32,4.93,2.9072,2.7417,-5.69,2.7417,2.7417,PASS

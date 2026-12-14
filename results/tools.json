@@ -1,0 +1,9 @@
+{
+ "abc": "UC Berkeley, ABC 1.01 (compiled May  4 2025 16:37:33)",
+ "graphviz": "dot - graphviz version 2.42.4 (0)",
+ "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+ "python": "Python 3.13.5",
+ "rsvg-convert": "rsvg-convert version 2.60.0",
+ "verilator": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)",
+ "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)"
+}

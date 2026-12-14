@@ -1,0 +1,2 @@
+$ python3 common/model/bitonic_ref.py --self-check
+self-check OK: golden table (6 stages), structure N=2..128, 65812 exhaustive 0-1 vectors, 14000 random vectors vs sorted()
