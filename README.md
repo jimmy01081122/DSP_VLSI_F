@@ -1,0 +1,91 @@
+# Bitonic sorting network:架構比較
+
+以 RTL 實作 bitonic 排序網路的多種硬體架構,用同一套開源流程做模擬、合成與量測,比較面積、延遲與吞吐量。全部使用開源工具(Icarus Verilog、Verilator、Yosys + ABC、Nangate 45 nm),不使用商用工具,也不上板。
+
+## 目前進度
+
+本 repo 依「Bitonic sorting network 專案分工計畫書」進行。目前完成的是**類別一(基準與 Pipelining)的前三項**:
+
+| 項目 | 狀態 | 位置 |
+| --- | --- | --- |
+| (1) 共用基礎:RTL 元件、參考模型、testbench、流程腳本、元件庫檔、新架構的目錄範本、工具環境 | 完成 | `common/`、`lib/`、`env/`、`arch/_template/` |
+| (2) 基準與 pipelining:全平行、逐級管線化的模擬與合成結果 | 完成 | `arch/parallel/`、`arch/pipelined/` |
+| (3) Pipeline granularity analysis:每 1、2、3 級切一刀的面積與延遲比較 | 完成 | `docs/granularity.md` |
+| (4) 附錄 insertion sorter、(5) 結果分析與數據統整、(6) 延伸討論 | 沒做 | – |
+| 類別二(Folding)、三(Folding 加 Unfolding)、四(統合) | 沒做 | 由各類別負責人依範本加入 |
+
+沒做的項目、和計畫書不同的地方、數字的解讀限制都列在 [docs/known_limitations.md](docs/known_limitations.md)。
+
+## 主要結果(N = 8,W = 16)
+
+| 架構 | 面積 (µm²) | GE | CAE 數 | 暫存器位元數 | 關鍵路徑延遲 (ns) | 延遲週期數 | 每組週期數 | 吞吐量 (筆/ns) | 面積時間乘積 (µm²·ns) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 全平行基準 | 4735.864 | 5934.7 | 24 | 258 | 2.7142 | 2 | 1 | 2.9475 | 12854.08 |
+| 逐級管線化(k = 1) | 7387.618 | 9257.7 | 24 | 903 | 0.4205 | 7 | 1 | 19.025 | 3106.49 |
+| 每 2 級管線化(k = 2) | 5643.19 | 7071.7 | 24 | 516 | 0.8629 | 4 | 1 | 9.2711 | 4869.51 |
+| 每 3 級管線化(k = 3) | 4990.692 | 6254 | 24 | 387 | 1.3062 | 3 | 1 | 6.1246 | 6518.84 |
+
+- 12 個組態(4 種架構 × W = 8、16、32)的模擬在 Icarus Verilog 與 Verilator 上全部通過且結果相同,包含黃金範例的逐級比對與 1 到 8 的全部 40,320 種排列。
+- CAE 數、暫存器位元數、延遲週期數、每組週期數的理論值與實際值在 12 個組態全部一致。
+- 延遲是 ABC 估計的最長組合路徑,**不含正反器的 clk→Q 與 setup 時間,也不含繞線**;吞吐量與面積時間乘積都建立在這個估計值上。
+- 完整數據:[results/metrics.csv](results/metrics.csv)。切割間隔的分析:[docs/granularity.md](docs/granularity.md)。
+
+![面積、關鍵路徑延遲與面積時間乘積對切割間隔 k](docs/fig/granularity_tradeoff.png)
+
+## 快速開始
+
+只需要 Docker。第一次使用:
+
+```bash
+env/build.sh                                  # 建工具映像檔(約 2 分鐘)
+env/check.sh                                  # 確認工具版本與元件庫檔
+env/run.sh python3 common/flow/run_all.py     # 跑完整流程(約 1.5 分鐘)
+```
+
+Windows PowerShell 用 `.\env\build.ps1` 與 `.\env\run.ps1`。詳細說明與常見問題見 [env/README.md](env/README.md)。
+
+## 給其他類別的負責人
+
+1. 照 [env/README.md](env/README.md) 建好環境,確認 `env/check.sh` 通過,而且重跑流程之後結果檔沒有變動。
+2. 讀 [docs/interface.md](docs/interface.md)(頂層介面)與 [docs/metrics.md](docs/metrics.md)(結果檔的欄位)。
+3. 照 [arch/_template/README.md](arch/_template/README.md) 複製範本、放入 RTL、填理論值,然後執行 `env/run.sh python3 common/flow/run_all.py --arch <name>`。
+4. 共用的部分(`common/`、`lib/`、`env/`)會影響所有架構的數字,需要改動時先討論。
+
+## 目錄結構
+
+```
+env/                 工具環境:Dockerfile、建置與執行腳本、版本鎖定檔
+lib/nangate45/       Nangate 45 nm 元件庫檔(typical)與授權
+common/
+  rtl/               共用 RTL:比較器、CAE(固定方向、可切換方向)、stage、network、頂層
+  model/             Python 參考模型(逐級運算)與測試向量產生器
+  tb/                共用 testbench、CAE 單元測試
+  flow/              流程腳本:lint、模擬、合成、指標、方塊圖、run_all
+arch/
+  _template/         新架構的目錄範本
+  parallel/          全平行基準:arch.py、tb/、results/、docs/
+  pipelined/         管線化(k = 1、2、3):arch.py、tb/、results/、docs/
+analysis/            跨架構的分析腳本(pipeline granularity)
+results/             合併的結果檔(metrics.csv、granularity.csv、共用基礎檢查)
+docs/                文件與圖
+```
+
+`build/` 是流程的暫存目錄,不進版本庫。
+
+## 文件
+
+| 文件 | 內容 |
+| --- | --- |
+| [env/README.md](env/README.md) | 環境搭建、日常使用、更新工具版本、常見問題 |
+| [docs/interface.md](docs/interface.md) | 所有架構共用的頂層介面與時序規則 |
+| [docs/flow.md](docs/flow.md) | 流程每一步做什麼、測試內容、通過條件 |
+| [docs/metrics.md](docs/metrics.md) | 統一量測指標的定義與取得方式 |
+| [docs/granularity.md](docs/granularity.md) | Pipeline granularity analysis |
+| [docs/known_limitations.md](docs/known_limitations.md) | 已知限制、和計畫書不同的地方、沒做的項目 |
+| [arch/parallel/README.md](arch/parallel/README.md) | 全平行基準:架構、方塊圖、理論值核對、結果 |
+| [arch/pipelined/README.md](arch/pipelined/README.md) | 管線化:架構、方塊圖、理論值核對、結果 |
+| [arch/_template/README.md](arch/_template/README.md) | 如何加入新架構 |
+
+## 工具與元件庫
+
+Icarus Verilog 12.0、Verilator 5.032、Yosys 0.52、ABC 1.01、Graphviz 2.42.4、Python 3.13.5,全部裝在 `env/Dockerfile` 定義的映像檔裡,版本固定(`env/versions.lock`)。元件庫是 Nangate 45 nm Open Cell Library 的 typical corner,來源與授權見 [lib/nangate45/README.md](lib/nangate45/README.md)。
