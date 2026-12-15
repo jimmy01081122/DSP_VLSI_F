@@ -1,0 +1,13 @@
+arch,variant,n,w,simulator,status,sets_accepted,sets_checked,sets_passed,sets_failed,sets_flushed,golden_pass,golden_stages_ok,perm_sent,perm_pass,zero_one_pass,random_pass,edge_pass,gap_pass,reset_pass,reset_flushed,latency_cycles_theory,latency_cycles_actual,cycles_per_set_theory,cycles_per_set_actual,sim_cycles,same_as_icarus,problems,log
+folded,stage_folded,8,8,icarus,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,7,7,6,6,263945,yes,,arch/folded/results/logs/sim_folded_stage_folded_N8_W8_icarus.log
+folded,stage_folded,8,8,verilator,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,7,7,6,6,263945,yes,,arch/folded/results/logs/sim_folded_stage_folded_N8_W8_verilator.log
+folded,stage_folded,8,16,icarus,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,7,7,6,6,264288,yes,,arch/folded/results/logs/sim_folded_stage_folded_N8_W16_icarus.log
+folded,stage_folded,8,16,verilator,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,7,7,6,6,264288,yes,,arch/folded/results/logs/sim_folded_stage_folded_N8_W16_verilator.log
+folded,stage_folded,8,32,icarus,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,7,7,6,6,264163,yes,,arch/folded/results/logs/sim_folded_stage_folded_N8_W32_icarus.log
+folded,stage_folded,8,32,verilator,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,7,7,6,6,264163,yes,,arch/folded/results/logs/sim_folded_stage_folded_N8_W32_verilator.log
+folded,sequential,8,8,icarus,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,25,25,24,24,1050349,yes,,arch/folded/results/logs/sim_folded_sequential_N8_W8_icarus.log
+folded,sequential,8,8,verilator,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,25,25,24,24,1050349,yes,,arch/folded/results/logs/sim_folded_sequential_N8_W8_verilator.log
+folded,sequential,8,16,icarus,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,25,25,24,24,1050364,yes,,arch/folded/results/logs/sim_folded_sequential_N8_W16_icarus.log
+folded,sequential,8,16,verilator,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,25,25,24,24,1050364,yes,,arch/folded/results/logs/sim_folded_sequential_N8_W16_verilator.log
+folded,sequential,8,32,icarus,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,25,25,24,24,1050347,yes,,arch/folded/results/logs/sim_folded_sequential_N8_W32_icarus.log
+folded,sequential,8,32,verilator,PASS,43765,43762,43762,0,3,1,6,40320,40320,256,2000,92,1000,93,3,25,25,24,24,1050347,yes,,arch/folded/results/logs/sim_folded_sequential_N8_W32_verilator.log

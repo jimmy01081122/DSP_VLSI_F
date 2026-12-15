@@ -1,0 +1,17 @@
+$ yosys-abc -c read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/insertion_net_pipe_N8_W16/sta.blif; topo; stime -p
+ABC command line: "read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/insertion_net_pipe_N8_W16/sta.blif; topo; stime -p".
+
+Library "NangateOpenCellLibrary" from "lib/nangate45/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.05 sec
+Warning: Detected 2 multi-output gates (for example, "FA_X1").
+WireLoad = "none"  [1;33mGates =   2858[0m ( 24.1 %)   [1;32mCap =  2.9 ff[0m (  4.5 %)   [1;36mArea =     3863.65[0m ( 91.1 %)   [1;35mDelay =   420.52 ps[0m  ( 46.0 %)               
+Path  0 --    3554 : 0    4 pi        A =   0.00  Df =  15.2   -4.7 ps  S =  16.3 ps  Cin =  0.0 ff  Cout =   5.9 ff  Cmax =   0.0 ff  G =    0  
+Path  1 --    5682 : 2    2 XOR2_X1   A =   1.60  Df =  79.3   -8.6 ps  S =  36.2 ps  Cin =  2.3 ff  Cout =   4.8 ff  Cmax =  25.3 ff  G =  200  
+Path  2 --    5685 : 4    1 AOI211_X2 A =   2.39  Df = 139.8  -35.3 ps  S =  36.8 ps  Cin =  3.1 ff  Cout =   3.3 ff  Cmax =  29.0 ff  G =  105  
+Path  3 --    5689 : 4    3 OAI211_X2 A =   2.39  Df = 180.7  -46.0 ps  S =  32.4 ps  Cin =  3.1 ff  Cout =   8.2 ff  Cmax =  50.8 ff  G =  246  
+Path  4 --    5701 : 4    2 NOR4_X2   A =   2.39  Df = 240.3  -90.5 ps  S =  50.7 ps  Cin =  3.3 ff  Cout =   5.1 ff  Cmax =  20.9 ff  G =  150  
+Path  5 --    5731 : 3    1 OAI21_X1  A =   1.06  Df = 270.1  -95.1 ps  S =  25.1 ps  Cin =  1.6 ff  Cout =   3.1 ff  Cmax =  26.1 ff  G =  188  
+Path  6 --    5746 : 4    1 AOI22_X2  A =   2.39  Df = 303.5  -34.2 ps  S =  24.7 ps  Cin =  3.1 ff  Cout =   3.4 ff  Cmax =  49.1 ff  G =  102  
+Path  7 --    5747 : 1    5 BUF_X4    A =   1.86  Df = 333.2  -32.1 ps  S =  11.3 ps  Cin =  3.2 ff  Cout =  14.0 ff  Cmax = 242.3 ff  G =  416  
+Path  8 --    5748 : 1   10 BUF_X4    A =   1.86  Df = 362.6  -33.1 ps  S =  14.0 ps  Cin =  3.2 ff  Cout =  19.2 ff  Cmax = 242.3 ff  G =  581  
+Path  9 --    5749 : 3    1 MUX2_X1   A =   1.86  Df = 420.5  -27.9 ps  S =  13.6 ps  Cin =  1.2 ff  Cout =   3.9 ff  Cmax =  60.5 ff  G =  315  
+Start-point = pi3553.  End-point = po0149.

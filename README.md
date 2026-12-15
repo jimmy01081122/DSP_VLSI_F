@@ -4,15 +4,17 @@
 
 ## 目前進度
 
-本 repo 依「Bitonic sorting network 專案分工計畫書」進行。目前完成的是**類別一(基準與 Pipelining)的前三項**:
+本 repo 依「Bitonic sorting network 專案分工計畫書」進行。目前完成項目：
 
 | 項目 | 狀態 | 位置 |
 | --- | --- | --- |
 | (1) 共用基礎:RTL 元件、參考模型、testbench、流程腳本、元件庫檔、新架構的目錄範本、工具環境 | 完成 | `common/`、`lib/`、`env/`、`arch/_template/` |
 | (2) 基準與 pipelining:全平行、逐級管線化的模擬與合成結果 | 完成 | `arch/parallel/`、`arch/pipelined/` |
 | (3) Pipeline granularity analysis:每 1、2、3 級切一刀的面積與延遲比較 | 完成 | `docs/granularity.md` |
-| (4) 附錄 insertion sorter、(5) 結果分析與數據統整、(6) 延伸討論 | 沒做 | – |
-| 類別二(Folding)、三(Folding 加 Unfolding)、四(統合) | 沒做 | 由各類別負責人依範本加入 |
+| (4) 附錄 insertion sorter:I0 全平行網路、I1 逐級管線網路、I2 線性位移插入排序器 | 完成 | `arch/insertion_net/`、`arch/insertion_linear/` |
+| 類別二(Folding):A2 級摺疊（4 CAE）、A3 全循序（1 CAE） | 完成 | `arch/folded/` |
+| 類別三(Streaming):A4 串流架構（每週期 2 筆、6 CAE、lifetime 最小緩衝） | 完成 | `arch/streaming/` |
+| 類別四(統合) | 沒做 | – |
 
 沒做的項目、和計畫書不同的地方、數字的解讀限制都列在 [docs/known_limitations.md](docs/known_limitations.md)。
 
@@ -65,6 +67,10 @@ arch/
   _template/         新架構的目錄範本
   parallel/          全平行基準:arch.py、tb/、results/、docs/
   pipelined/         管線化(k = 1、2、3):arch.py、tb/、results/、docs/
+  folded/            類別二摺疊架構(A2 級摺疊、A3 全循序):rtl/、tb/、results/、docs/
+  streaming/         類別三串流架構(A4 每週期 2 筆):model/、rtl/、tb/、results/、docs/
+  insertion_net/     附錄插入排序網路(I0 全平行、I1 逐級管線):model/、rtl/、tb/、results/、docs/
+  insertion_linear/  附錄線性插入排序器(I2 每週期 1 筆):rtl/、tb/、results/、docs/
 analysis/            跨架構的分析腳本(pipeline granularity)
 results/             合併的結果檔(metrics.csv、granularity.csv、共用基礎檢查)
 docs/                文件與圖
@@ -84,6 +90,10 @@ docs/                文件與圖
 | [docs/known_limitations.md](docs/known_limitations.md) | 已知限制、和計畫書不同的地方、沒做的項目 |
 | [arch/parallel/README.md](arch/parallel/README.md) | 全平行基準:架構、方塊圖、理論值核對、結果 |
 | [arch/pipelined/README.md](arch/pipelined/README.md) | 管線化:架構、方塊圖、理論值核對、結果 |
+| [arch/folded/README.md](arch/folded/README.md) | 摺疊架構(A2、A3):DFG、排程圖、方塊圖、數據表圖、文獻 |
+| [arch/streaming/README.md](arch/streaming/README.md) | 串流架構(A4):DFG、排程與 lifetime 圖、方塊圖、數據表圖、文獻 |
+| [arch/insertion_net/README.md](arch/insertion_net/README.md) | 附錄插入排序網路(I0、I1):DFG、方塊圖、數據表圖、文獻 |
+| [arch/insertion_linear/README.md](arch/insertion_linear/README.md) | 附錄線性插入排序器(I2):DFG、方塊圖、數據表圖、文獻 |
 | [arch/_template/README.md](arch/_template/README.md) | 如何加入新架構 |
 
 ## 工具與元件庫

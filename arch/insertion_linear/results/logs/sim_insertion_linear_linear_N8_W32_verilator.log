@@ -1,0 +1,37 @@
+$ verilator --binary --timing -Wall -Wno-fatal -Wno-TIMESCALEMOD -Wno-BLKSEQ --build-jobs 2 --top-module tb_ins_sorter -GN=8 -GW=32 -GP=2 -GS=8 -Mdir build/sim/insertion_linear_linear_N8_W32/obj_dir -o tb common/rtl/cmp_gt.v arch/insertion_linear/rtl/insertion_linear_top.v arch/insertion_linear/tb/dut_adapter.sv arch/insertion_net/tb/tb_ins_sorter.sv
+%Warning-UNUSEDPARAM: arch/insertion_linear/tb/dut_adapter.sv:23:24: Parameter is not used: 'UNUSED_P'
+                                                                   : ... note: In instance 'tb_ins_sorter.u_dut'
+   23 |     localparam integer UNUSED_P = P;
+      |                        ^~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.032
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtb_ins_sorter.cpp Vtb_ins_sorter___024root__DepSet_h4e7cfc54__0.cpp Vtb_ins_sorter___024root__DepSet_h579f17a6__0.cpp Vtb_ins_sorter__main.cpp Vtb_ins_sorter__ConstPool_0.cpp Vtb_ins_sorter___024root__Slow.cpp Vtb_ins_sorter___024root__DepSet_h4e7cfc54__0__Slow.cpp Vtb_ins_sorter___024root__DepSet_h579f17a6__0__Slow.cpp Vtb_ins_sorter__Syms.cpp > Vtb_ins_sorter__ALL.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.080 MB sources in 6 modules, into 0.195 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 2.401 s (elab=0.003, cvt=0.014, bld=2.378); cpu 0.023 s on 2 threads; alloced 11.164 MB
+$ build/sim/insertion_linear_linear_N8_W32/obj_dir/tb +STIM=build/vec/N8_W32/stim.txt +GOLD=build/vec/N8_W32/golden_insertion_linear.txt
+TB_CONFIG N=8 W=32 P=2 S=8
+TB_STAGE s=1 cyc=12 got=0000000000000000000000000000000000000000000000000000000000000003 exp=0000000000000000000000000000000000000000000000000000000000000003 OK
+TB_STAGE s=2 cyc=13 got=0000000000000000000000000000000000000000000000000000000700000003 exp=0000000000000000000000000000000000000000000000000000000700000003 OK
+TB_STAGE s=3 cyc=14 got=0000000000000000000000000000000000000000000000070000000400000003 exp=0000000000000000000000000000000000000000000000070000000400000003 OK
+TB_STAGE s=4 cyc=15 got=0000000000000000000000000000000000000008000000070000000400000003 exp=0000000000000000000000000000000000000008000000070000000400000003 OK
+TB_STAGE s=5 cyc=16 got=0000000000000000000000000000000800000007000000060000000400000003 exp=0000000000000000000000000000000800000007000000060000000400000003 OK
+TB_STAGE s=6 cyc=17 got=0000000000000000000000080000000700000006000000040000000300000002 exp=0000000000000000000000080000000700000006000000040000000300000002 OK
+TB_STAGE s=7 cyc=18 got=0000000000000008000000070000000600000004000000030000000200000001 exp=0000000000000008000000070000000600000004000000030000000200000001 OK
+TB_STAGE s=8 cyc=19 got=0000000800000007000000060000000500000004000000030000000200000001 exp=0000000800000007000000060000000500000004000000030000000200000001 OK
+TB_CAT id=0 sent=1 pass=1 fail=0 flushed=0
+TB_CAT id=1 sent=40320 pass=40320 fail=0 flushed=0
+TB_CAT id=2 sent=256 pass=256 fail=0 flushed=0
+TB_CAT id=3 sent=2000 pass=2000 fail=0 flushed=0
+TB_CAT id=4 sent=92 pass=92 fail=0 flushed=0
+TB_CAT id=5 sent=1000 pass=1000 fail=0 flushed=0
+TB_CAT id=6 sent=96 pass=93 fail=0 flushed=3
+TB_GOLDEN stages=8 seen_once=8 ok=8 bad=0
+TB_LATENCY min=9 max=9
+TB_INTERVAL min=8 max=8 count=43047
+TB_COUNTS accepted=43765 checked=43762 flushed=3 unexpected=0 leftover=0 xerr=0 overflow=0 timeout=0 cycles=351309
+TB_RESULT PASS pass=43762 fail=0
+- arch/insertion_net/tb/tb_ins_sorter.sv:348: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 4ms; walltime 0.388 s; speed 9.227 ms/s
+- Verilator: cpu 0.381 s on 1 threads; alloced 89 MB

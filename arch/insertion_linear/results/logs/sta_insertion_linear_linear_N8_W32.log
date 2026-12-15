@@ -1,0 +1,10 @@
+$ yosys-abc -c read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/insertion_linear_linear_N8_W32/sta.blif; topo; stime -p
+ABC command line: "read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/insertion_linear_linear_N8_W32/sta.blif; topo; stime -p".
+
+Library "NangateOpenCellLibrary" from "lib/nangate45/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.05 sec
+Warning: Detected 2 multi-output gates (for example, "FA_X1").
+WireLoad = "none"  [1;33mGates =   1517[0m ( 25.1 %)   [1;32mCap =  3.9 ff[0m (  4.2 %)   [1;36mArea =     2062.56[0m ( 90.1 %)   [1;35mDelay =   667.92 ps[0m  ( 34.1 %)               
+Path  0 --     212 : 0   29 pi      A =   0.00  Df = 133.3  -69.1 ps  S = 128.2 ps  Cin =  0.0 ff  Cout =  55.0 ff  Cmax =   0.0 ff  G =    0  
+Path  1 --    2591 : 3    1 MUX2_X1 A =   1.86  Df = 625.4  -90.3 ps  S =   9.6 ps  Cin =  1.2 ff  Cout =   0.9 ff  Cmax =  60.5 ff  G =   74  
+Path  2 --    2593 : 3    1 MUX2_X1 A =   1.86  Df = 667.9  -12.2 ps  S =  13.6 ps  Cin =  1.2 ff  Cout =   3.9 ff  Cmax =  60.5 ff  G =  315  
+Start-point = pi211.  End-point = po506.

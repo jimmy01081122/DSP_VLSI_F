@@ -1,0 +1,22 @@
+$ yosys-abc -c read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/streaming_l2_N8_W8/sta.blif; topo; stime -p
+ABC command line: "read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/streaming_l2_N8_W8/sta.blif; topo; stime -p".
+
+Library "NangateOpenCellLibrary" from "lib/nangate45/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.05 sec
+Warning: Detected 2 multi-output gates (for example, "FA_X1").
+WireLoad = "none"  [1;33mGates =    786[0m ( 25.3 %)   [1;32mCap =  3.4 ff[0m (  6.4 %)   [1;36mArea =     1051.76[0m ( 85.5 %)   [1;35mDelay =   578.70 ps[0m  ( 18.6 %)               
+Path  0 --      36 : 0    1 pi        A =   0.00  Df =   9.0   -2.8 ps  S =  10.7 ps  Cin =  0.0 ff  Cout =   3.4 ff  Cmax =   0.0 ff  G =    0  
+Path  1 --     759 : 1   10 BUF_X4    A =   1.86  Df =  43.5   -6.2 ps  S =  18.8 ps  Cin =  3.2 ff  Cout =  27.7 ff  Cmax = 242.3 ff  G =  825  
+Path  2 --    1069 : 2    1 AND2_X4   A =   2.39  Df =  75.9  -11.8 ps  S =   8.4 ps  Cin =  3.2 ff  Cout =   6.6 ff  Cmax = 241.7 ff  G =  190  
+Path  3 --    1070 : 1   10 BUF_X8    A =   3.46  Df = 102.5  -11.6 ps  S =  11.9 ps  Cin =  6.2 ff  Cout =  30.5 ff  Cmax = 484.0 ff  G =  471  
+Path  4 --    1124 : 1   10 BUF_X4    A =   1.86  Df = 130.6  -12.1 ps  S =  12.5 ps  Cin =  3.2 ff  Cout =  16.6 ff  Cmax = 242.3 ff  G =  493  
+Path  5 --    1323 : 2    1 NAND2_X1  A =   0.80  Df = 144.5  -10.3 ps  S =   9.3 ps  Cin =  1.6 ff  Cout =   1.6 ff  Cmax =  59.4 ff  G =  100  
+Path  6 --    1325 : 4    5 NAND4_X1  A =   1.33  Df = 198.9   -5.6 ps  S =  41.1 ps  Cin =  1.6 ff  Cout =   9.5 ff  Cmax =  56.0 ff  G =  605  
+Path  7 --    1326 : 2    1 XOR2_X2   A =   2.39  Df = 264.9   -6.0 ps  S =  30.4 ps  Cin =  4.4 ff  Cout =   6.7 ff  Cmax =  50.5 ff  G =  149  
+Path  8 --    1327 : 2    2 NOR2_X4   A =   2.39  Df = 293.0  -22.0 ps  S =  13.3 ps  Cin =  6.3 ff  Cout =   4.7 ff  Cmax = 106.8 ff  G =   72  
+Path  9 --    1354 : 3    2 AND3_X4   A =   2.93  Df = 331.9  -32.4 ps  S =  10.2 ps  Cin =  3.2 ff  Cout =   6.6 ff  Cmax = 241.1 ff  G =  197  
+Path 10 --    1397 : 3    1 OAI21_X2  A =   1.86  Df = 349.4  -17.7 ps  S =  17.8 ps  Cin =  3.1 ff  Cout =   3.1 ff  Cmax =  52.1 ff  G =   96  
+Path 11 --    1405 : 4    1 AOI22_X2  A =   2.39  Df = 375.3  -25.9 ps  S =  18.9 ps  Cin =  3.1 ff  Cout =   1.0 ff  Cmax =  49.1 ff  G =   29  
+Path 12 --    1406 : 1    7 BUF_X1    A =   0.80  Df = 426.6  -32.2 ps  S =  30.9 ps  Cin =  0.9 ff  Cout =  12.3 ff  Cmax =  60.7 ff  G = 1288  
+Path 13 --    1407 : 1   10 CLKBUF_X1 A =   0.80  Df = 507.3  -35.9 ps  S =  46.6 ps  Cin =  0.7 ff  Cout =  19.2 ff  Cmax =  60.7 ff  G = 2518  
+Path 14 --    1408 : 3    1 MUX2_X1   A =   1.86  Df = 578.7  -38.1 ps  S =  14.2 ps  Cin =  1.2 ff  Cout =   3.9 ff  Cmax =  60.5 ff  G =  315  
+Start-point = pi035.  End-point = po211.

@@ -1,0 +1,4 @@
+arch,variant,n,w,area_um2,area_flat_um2,area_flat_vs_official_pct,crit_delay_ns,crit_delay_flat_ns,delay_flat_vs_official_pct,flat_delay_abc_in_synthesis_ns,flat_delay_stime_on_netlist_ns,stime_method_check
+insertion_linear,linear,8,8,933.394,813.428,-12.85,0.5631,0.4052,-28.04,0.4052,0.4052,PASS
+insertion_linear,linear,8,16,1717.03,1639.358,-4.52,0.5974,0.5912,-1.03,0.5912,0.5912,PASS
+insertion_linear,linear,8,32,3387.51,3226.58,-4.75,0.6679,0.6136,-8.13,0.6136,0.6136,PASS

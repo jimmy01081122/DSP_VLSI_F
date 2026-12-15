@@ -1,0 +1,4 @@
+arch,variant,n,w,area_um2,area_flat_um2,area_flat_vs_official_pct,crit_delay_ns,crit_delay_flat_ns,delay_flat_vs_official_pct,flat_delay_abc_in_synthesis_ns,flat_delay_stime_on_netlist_ns,stime_method_check
+streaming,l2,8,8,2137.044,2062.298,-3.5,0.5787,0.5985,3.41,0.5985,0.5985,PASS
+streaming,l2,8,16,4023.782,4099.858,1.89,0.6811,0.5897,-13.42,0.5897,0.5897,PASS
+streaming,l2,8,32,8001.812,7990.108,-0.15,0.7414,0.7296,-1.59,0.7296,0.7296,PASS

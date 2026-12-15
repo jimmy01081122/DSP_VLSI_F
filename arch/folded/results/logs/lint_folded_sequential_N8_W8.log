@@ -1,0 +1,6 @@
+$ verilator --lint-only -Wall --top-module bitonic_fold_top -GCAES=1 -GN=8 -GW=8 common/rtl/cmp_gt.v common/rtl/cae_dir.v arch/folded/rtl/bitonic_fold_top.v
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.051 MB sources in 5 modules, into 1.124 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.123 s (elab=0.009, cvt=0.098, bld=0.000); cpu 0.122 s on 1 threads; alloced 27.707 MB
+
+$ iverilog -g2005 -Wall -Wno-timescale -tnull -s bitonic_fold_top -P bitonic_fold_top.CAES=1 -P bitonic_fold_top.N=8 -P bitonic_fold_top.W=8 common/rtl/cmp_gt.v common/rtl/cae_dir.v arch/folded/rtl/bitonic_fold_top.v

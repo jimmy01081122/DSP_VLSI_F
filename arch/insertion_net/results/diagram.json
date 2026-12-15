@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "control_cells": {},
+   "edges": 68,
+   "nodes": {
+    "block": 28,
+    "const": 1,
+    "in": 2,
+    "out": 3,
+    "reg": 4
+   },
+   "png": "arch/insertion_net/docs/block_comb_N8_W16.png",
+   "problems": [],
+   "register_bits": 258,
+   "status": "PASS",
+   "svg": "arch/insertion_net/docs/block_comb_N8_W16.svg",
+   "tag": "insertion_net_comb_N8_W16"
+  },
+  {
+   "control_cells": {},
+   "edges": 86,
+   "nodes": {
+    "block": 28,
+    "const": 1,
+    "in": 2,
+    "out": 3,
+    "reg": 28
+   },
+   "png": "arch/insertion_net/docs/block_pipe_N8_W16.png",
+   "problems": [],
+   "register_bits": 1806,
+   "status": "PASS",
+   "svg": "arch/insertion_net/docs/block_pipe_N8_W16.svg",
+   "tag": "insertion_net_pipe_N8_W16"
+  }
+ ]
+}

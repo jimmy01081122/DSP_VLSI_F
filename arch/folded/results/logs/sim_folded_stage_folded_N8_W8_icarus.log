@@ -1,0 +1,22 @@
+$ iverilog -g2012 -Wall -Wno-timescale -o build/sim/folded_stage_folded_N8_W8/tb.vvp -P tb_sorter.N=8 -P tb_sorter.W=8 -P tb_sorter.P=4 -s tb_sorter common/rtl/cmp_gt.v common/rtl/cae_dir.v arch/folded/rtl/bitonic_fold_top.v arch/folded/tb/dut_adapter.sv common/tb/tb_sorter.sv
+$ vvp -n build/sim/folded_stage_folded_N8_W8/tb.vvp +STIM=build/vec/N8_W8/stim.txt +GOLD=build/vec/N8_W8/golden.txt
+TB_CONFIG N=8 W=8 P=4 S=6
+TB_STAGE s=1 cyc=12 got=0105060204080703 exp=0105060204080703 OK
+TB_STAGE s=2 cyc=13 got=0102060507080403 exp=0102060507080403 OK
+TB_STAGE s=3 cyc=14 got=0102050608070403 exp=0102050608070403 OK
+TB_STAGE s=4 cyc=15 got=0807050601020403 exp=0807050601020403 OK
+TB_STAGE s=5 cyc=16 got=0807050604030102 exp=0807050604030102 OK
+TB_STAGE s=6 cyc=17 got=0807060504030201 exp=0807060504030201 OK
+TB_CAT id=0 sent=1 pass=1 fail=0 flushed=0
+TB_CAT id=1 sent=40320 pass=40320 fail=0 flushed=0
+TB_CAT id=2 sent=256 pass=256 fail=0 flushed=0
+TB_CAT id=3 sent=2000 pass=2000 fail=0 flushed=0
+TB_CAT id=4 sent=92 pass=92 fail=0 flushed=0
+TB_CAT id=5 sent=1000 pass=1000 fail=0 flushed=0
+TB_CAT id=6 sent=96 pass=93 fail=0 flushed=3
+TB_GOLDEN stages=6 seen_once=6 ok=6 bad=0
+TB_LATENCY min=7 max=7
+TB_INTERVAL min=6 max=6 count=43074
+TB_COUNTS accepted=43765 checked=43762 flushed=3 unexpected=0 leftover=0 xerr=0 overflow=0 timeout=0 cycles=263945
+TB_RESULT PASS pass=43762 fail=0
+common/tb/tb_sorter.sv:392: $finish called at 2639450000 (1ps)

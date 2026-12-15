@@ -1,0 +1,7 @@
+arch,variant,n,w,status,verilator_warnings,icarus_warnings,waived,problems,log
+insertion_net,comb,8,8,PASS,0,0,,,arch/insertion_net/results/logs/lint_insertion_net_comb_N8_W8.log
+insertion_net,comb,8,16,PASS,0,0,,,arch/insertion_net/results/logs/lint_insertion_net_comb_N8_W16.log
+insertion_net,comb,8,32,PASS,0,0,,,arch/insertion_net/results/logs/lint_insertion_net_comb_N8_W32.log
+insertion_net,pipe,8,8,PASS,0,0,,,arch/insertion_net/results/logs/lint_insertion_net_pipe_N8_W8.log
+insertion_net,pipe,8,16,PASS,0,0,,,arch/insertion_net/results/logs/lint_insertion_net_pipe_N8_W16.log
+insertion_net,pipe,8,32,PASS,0,0,,,arch/insertion_net/results/logs/lint_insertion_net_pipe_N8_W32.log

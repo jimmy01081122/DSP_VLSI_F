@@ -1,0 +1,13 @@
+arch,variant,n,w,simulator,status,sets_accepted,sets_checked,sets_passed,sets_failed,sets_flushed,golden_pass,golden_stages_ok,perm_sent,perm_pass,zero_one_pass,random_pass,edge_pass,gap_pass,reset_pass,reset_flushed,latency_cycles_theory,latency_cycles_actual,cycles_per_set_theory,cycles_per_set_actual,sim_cycles,same_as_icarus,problems,log
+insertion_net,comb,8,8,icarus,PASS,43765,43762,43762,0,3,1,13,40320,40320,256,2000,92,1000,93,3,2,2,1,1,47069,yes,,arch/insertion_net/results/logs/sim_insertion_net_comb_N8_W8_icarus.log
+insertion_net,comb,8,8,verilator,PASS,43765,43762,43762,0,3,1,13,40320,40320,256,2000,92,1000,93,3,2,2,1,1,47069,yes,,arch/insertion_net/results/logs/sim_insertion_net_comb_N8_W8_verilator.log
+insertion_net,comb,8,16,icarus,PASS,43765,43762,43762,0,3,1,13,40320,40320,256,2000,92,1000,93,3,2,2,1,1,47589,yes,,arch/insertion_net/results/logs/sim_insertion_net_comb_N8_W16_icarus.log
+insertion_net,comb,8,16,verilator,PASS,43765,43762,43762,0,3,1,13,40320,40320,256,2000,92,1000,93,3,2,2,1,1,47589,yes,,arch/insertion_net/results/logs/sim_insertion_net_comb_N8_W16_verilator.log
+insertion_net,comb,8,32,icarus,PASS,43765,43762,43762,0,3,1,13,40320,40320,256,2000,92,1000,93,3,2,2,1,1,47489,yes,,arch/insertion_net/results/logs/sim_insertion_net_comb_N8_W32_icarus.log
+insertion_net,comb,8,32,verilator,PASS,43765,43762,43762,0,3,1,13,40320,40320,256,2000,92,1000,93,3,2,2,1,1,47489,yes,,arch/insertion_net/results/logs/sim_insertion_net_comb_N8_W32_verilator.log
+insertion_net,pipe,8,8,icarus,PASS,43765,43729,43729,0,36,1,13,40320,40320,256,2000,92,1000,60,36,14,14,1,1,47177,yes,,arch/insertion_net/results/logs/sim_insertion_net_pipe_N8_W8_icarus.log
+insertion_net,pipe,8,8,verilator,PASS,43765,43729,43729,0,36,1,13,40320,40320,256,2000,92,1000,60,36,14,14,1,1,47177,yes,,arch/insertion_net/results/logs/sim_insertion_net_pipe_N8_W8_verilator.log
+insertion_net,pipe,8,16,icarus,PASS,43765,43729,43729,0,36,1,13,40320,40320,256,2000,92,1000,60,36,14,14,1,1,47697,yes,,arch/insertion_net/results/logs/sim_insertion_net_pipe_N8_W16_icarus.log
+insertion_net,pipe,8,16,verilator,PASS,43765,43729,43729,0,36,1,13,40320,40320,256,2000,92,1000,60,36,14,14,1,1,47697,yes,,arch/insertion_net/results/logs/sim_insertion_net_pipe_N8_W16_verilator.log
+insertion_net,pipe,8,32,icarus,PASS,43765,43729,43729,0,36,1,13,40320,40320,256,2000,92,1000,60,36,14,14,1,1,47597,yes,,arch/insertion_net/results/logs/sim_insertion_net_pipe_N8_W32_icarus.log
+insertion_net,pipe,8,32,verilator,PASS,43765,43729,43729,0,36,1,13,40320,40320,256,2000,92,1000,60,36,14,14,1,1,47597,yes,,arch/insertion_net/results/logs/sim_insertion_net_pipe_N8_W32_verilator.log

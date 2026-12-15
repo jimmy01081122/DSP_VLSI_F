@@ -1,0 +1,29 @@
+$ yosys-abc -c read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/folded_stage_folded_N8_W32/sta.blif; topo; stime -p
+ABC command line: "read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/folded_stage_folded_N8_W32/sta.blif; topo; stime -p".
+
+Library "NangateOpenCellLibrary" from "lib/nangate45/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.08 sec
+Warning: Detected 2 multi-output gates (for example, "FA_X1").
+WireLoad = "none"  [1;33mGates =   2684[0m ( 22.8 %)   [1;32mCap =  3.6 ff[0m (  4.8 %)   [1;36mArea =     3516.52[0m ( 85.8 %)   [1;35mDelay =   903.62 ps[0m  ( 27.1 %)               
+Path  0 --     780 : 0    1 pi        A =   0.00  Df =   9.0   -2.8 ps  S =  10.7 ps  Cin =  0.0 ff  Cout =   3.4 ff  Cmax =   0.0 ff  G =    0  
+Path  1 --    2074 : 1    5 BUF_X4    A =   1.86  Df =  33.5   -1.8 ps  S =   9.7 ps  Cin =  3.2 ff  Cout =  11.5 ff  Cmax = 242.3 ff  G =  345  
+Path  2 --    2374 : 1    7 INV_X2    A =   0.80  Df =  50.8   -5.7 ps  S =  13.5 ps  Cin =  3.1 ff  Cout =   9.5 ff  Cmax = 121.5 ff  G =  290  
+Path  3 --    2410 : 2    1 NAND2_X1  A =   0.80  Df =  68.4   -3.7 ps  S =  13.1 ps  Cin =  1.6 ff  Cout =   3.4 ff  Cmax =  59.4 ff  G =  203  
+Path  4 --    2411 : 1    8 BUF_X4    A =   1.86  Df =  98.5   -3.7 ps  S =  13.9 ps  Cin =  3.2 ff  Cout =  19.0 ff  Cmax = 242.3 ff  G =  561  
+Path  5 --    2412 : 1   10 BUF_X8    A =   3.46  Df = 126.8   -2.4 ps  S =  12.9 ps  Cin =  6.2 ff  Cout =  34.0 ff  Cmax = 484.0 ff  G =  516  
+Path  6 --    2463 : 1   10 BUF_X4    A =   1.86  Df = 155.6   -1.2 ps  S =  14.0 ps  Cin =  3.2 ff  Cout =  19.2 ff  Cmax = 242.3 ff  G =  581  
+Path  7 --    2591 : 3    3 MUX2_X1   A =   1.86  Df = 220.4   -5.9 ps  S =  15.3 ps  Cin =  1.2 ff  Cout =   4.7 ff  Cmax =  60.5 ff  G =  382  
+Path  8 --    2596 : 6    4 OAI222_X1 A =   2.13  Df = 292.4  -27.5 ps  S =  76.6 ps  Cin =  1.5 ff  Cout =   8.2 ff  Cmax =  20.1 ff  G =  516  
+Path  9 --    2599 : 2    1 XNOR2_X2  A =   2.66  Df = 361.2  -53.1 ps  S =  21.6 ps  Cin =  4.3 ff  Cout =   3.2 ff  Cmax =  52.0 ff  G =   71  
+Path 10 --    2609 : 4    2 OAI211_X2 A =   2.39  Df = 392.0  -52.1 ps  S =  24.2 ps  Cin =  3.1 ff  Cout =   4.6 ff  Cmax =  50.8 ff  G =  148  
+Path 11 --    2621 : 4    2 AOI211_X2 A =   2.39  Df = 417.9   -6.9 ps  S =  42.3 ps  Cin =  3.1 ff  Cout =   4.9 ff  Cmax =  29.0 ff  G =  148  
+Path 12 --    2622 : 3    1 OAI21_X2  A =   1.86  Df = 446.9   -9.8 ps  S =  24.5 ps  Cin =  3.1 ff  Cout =   6.0 ff  Cmax =  52.1 ff  G =  191  
+Path 13 --    2623 : 4    2 NOR4_X4   A =   4.79  Df = 522.4  -69.1 ps  S =  34.9 ps  Cin =  5.8 ff  Cout =   3.3 ff  Cmax =  41.5 ff  G =   54  
+Path 14 --    2810 : 3    1 OAI21_X1  A =   1.06  Df = 546.1  -59.9 ps  S =  18.3 ps  Cin =  1.6 ff  Cout =   1.7 ff  Cmax =  26.1 ff  G =  101  
+Path 15 --    2843 : 4    1 AOI22_X1  A =   1.33  Df = 574.0  -27.3 ps  S =  21.0 ps  Cin =  1.6 ff  Cout =   1.0 ff  Cmax =  24.6 ff  G =   58  
+Path 16 --    2844 : 1    7 BUF_X1    A =   0.80  Df = 627.6  -36.3 ps  S =  32.6 ps  Cin =  0.9 ff  Cout =  13.1 ff  Cmax =  60.7 ff  G = 1354  
+Path 17 --    2970 : 2    5 XNOR2_X2  A =   2.66  Df = 677.5  -43.4 ps  S =  26.5 ps  Cin =  4.3 ff  Cout =   6.8 ff  Cmax =  52.0 ff  G =  152  
+Path 18 --    3373 : 1   10 BUF_X1    A =   0.80  Df = 731.4  -26.1 ps  S =  48.2 ps  Cin =  0.9 ff  Cout =  19.9 ff  Cmax =  60.7 ff  G = 2090  
+Path 19 --    3383 : 3    3 MUX2_X2   A =   2.39  Df = 809.5  -25.5 ps  S =  12.0 ps  Cin =  1.9 ff  Cout =   4.9 ff  Cmax = 120.8 ff  G =  245  
+Path 20 --    3385 : 5    1 AOI221_X1 A =   1.60  Df = 879.3  -73.7 ps  S =  41.0 ps  Cin =  1.6 ff  Cout =   1.6 ff  Cmax =  13.8 ff  G =  101  
+Path 21 --    3387 : 3    1 AOI21_X1  A =   1.06  Df = 903.6  -44.1 ps  S =  31.8 ps  Cin =  1.6 ff  Cout =   3.9 ff  Cmax =  25.3 ff  G =  250  
+Start-point = pi0779.  End-point = po573.

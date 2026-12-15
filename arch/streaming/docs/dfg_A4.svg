@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="285" viewBox="0 0 1040 285">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker><marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker><marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#0f172a}.t{font-size:15.5px;font-weight:bold}.s{font-size:11px;fill:#475569}.l{font-size:11px;font-weight:bold}.sm{font-size:10px;fill:#334155}.val{font-size:9.5px;font-weight:bold;fill:#0f172a}.w{stroke:#475569;stroke-width:1.6;fill:none}.wr{stroke:#dc2626;stroke-width:2.2;fill:none}.wb{stroke:#2563eb;stroke-width:1.6;fill:none}.cae{fill:#ccfbf1;stroke:#0f766e;stroke-width:1.6}.reg{fill:#dbeafe;stroke:#1d4ed8;stroke-width:1.6}.mux{fill:#fef3c7;stroke:#b45309;stroke-width:1.6}.ctrl{fill:#f3e8ff;stroke:#7e22ce;stroke-width:1.6}</style>
+<rect width="1040" height="285" fill="#ffffff"/>
+<text x="24" y="30" class="t">A4: Streaming Bitonic Sorter DFG (N = 8, LANES = 2, 6 CAEs, T = 4 cycles/set)</text>
+<text x="24" y="50" class="s">1 CAE per stage (S1-S3: cae_dir, S4-S6: cae); lifetime-minimized reorder buffers [0, 2, 2, 4, 4, 2] = 14 regs; W = 16 delay = 0.6811 ns</text>
+<rect x="28" y="96" width="44" height="58" rx="4" class="reg"/>
+<text x="50" y="121" text-anchor="middle" class="l">row0</text>
+<text x="50" y="138" text-anchor="middle" class="sm">2xW</text>
+<rect x="86" y="96" width="52" height="58" rx="4" class="cae"/>
+<text x="112" y="119" text-anchor="middle" class="l">S1</text>
+<text x="112" y="137" text-anchor="middle" class="sm">cae_dir</text>
+<line x1="74" y1="125" x2="86" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="148" y="96" width="32" height="58" rx="3" class="reg"/>
+<text x="164" y="129" text-anchor="middle" class="sm">r1</text>
+<line x1="138" y1="125" x2="148" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="194" y="96" width="46" height="58" rx="4" class="mux"/>
+<text x="217" y="120" text-anchor="middle" class="l">buf2</text>
+<text x="217" y="137" text-anchor="middle" class="sm">2 reg</text>
+<line x1="180" y1="125" x2="194" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="252" y="96" width="52" height="58" rx="4" class="cae"/>
+<text x="278" y="119" text-anchor="middle" class="l">S2</text>
+<text x="278" y="137" text-anchor="middle" class="sm">cae_dir</text>
+<line x1="240" y1="125" x2="252" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="314" y="96" width="32" height="58" rx="3" class="reg"/>
+<text x="330" y="129" text-anchor="middle" class="sm">r2</text>
+<line x1="304" y1="125" x2="314" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="360" y="96" width="46" height="58" rx="4" class="mux"/>
+<text x="383" y="120" text-anchor="middle" class="l">buf3</text>
+<text x="383" y="137" text-anchor="middle" class="sm">2 reg</text>
+<line x1="346" y1="125" x2="360" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="418" y="96" width="52" height="58" rx="4" class="cae"/>
+<text x="444" y="119" text-anchor="middle" class="l">S3</text>
+<text x="444" y="137" text-anchor="middle" class="sm">cae_dir</text>
+<line x1="406" y1="125" x2="418" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="480" y="96" width="32" height="58" rx="3" class="reg"/>
+<text x="496" y="129" text-anchor="middle" class="sm">r3</text>
+<line x1="470" y1="125" x2="480" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="526" y="96" width="46" height="58" rx="4" class="mux"/>
+<text x="549" y="120" text-anchor="middle" class="l">buf4</text>
+<text x="549" y="137" text-anchor="middle" class="sm">4 reg</text>
+<line x1="512" y1="125" x2="526" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="584" y="96" width="52" height="58" rx="4" class="cae"/>
+<text x="610" y="119" text-anchor="middle" class="l">S4</text>
+<text x="610" y="137" text-anchor="middle" class="sm">cae</text>
+<line x1="572" y1="125" x2="584" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="646" y="96" width="32" height="58" rx="3" class="reg"/>
+<text x="662" y="129" text-anchor="middle" class="sm">r4</text>
+<line x1="636" y1="125" x2="646" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="692" y="96" width="46" height="58" rx="4" class="mux"/>
+<text x="715" y="120" text-anchor="middle" class="l">buf5</text>
+<text x="715" y="137" text-anchor="middle" class="sm">4 reg</text>
+<line x1="678" y1="125" x2="692" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="750" y="96" width="52" height="58" rx="4" class="cae"/>
+<text x="776" y="119" text-anchor="middle" class="l">S5</text>
+<text x="776" y="137" text-anchor="middle" class="sm">cae</text>
+<line x1="738" y1="125" x2="750" y2="125" class="wr" marker-end="url(#arr-r)"/>
+<rect x="812" y="96" width="32" height="58" rx="3" class="reg"/>
+<text x="828" y="129" text-anchor="middle" class="sm">r5</text>
+<line x1="802" y1="125" x2="812" y2="125" class="wr" marker-end="url(#arr-r)"/>
+<rect x="858" y="96" width="46" height="58" rx="4" class="mux"/>
+<text x="881" y="120" text-anchor="middle" class="l">buf6</text>
+<text x="881" y="137" text-anchor="middle" class="sm">2 reg</text>
+<line x1="844" y1="125" x2="858" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="916" y="96" width="52" height="58" rx="4" class="cae"/>
+<text x="942" y="119" text-anchor="middle" class="l">S6</text>
+<text x="942" y="137" text-anchor="middle" class="sm">cae</text>
+<line x1="904" y1="125" x2="916" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="978" y="96" width="32" height="58" rx="3" class="reg"/>
+<text x="994" y="129" text-anchor="middle" class="sm">r6</text>
+<line x1="968" y1="125" x2="978" y2="125" class="w" marker-end="url(#arr)"/>
+<rect x="280" y="192" width="480" height="40" rx="6" class="ctrl"/>
+<text x="520" y="210" text-anchor="middle" class="l">Phase Counter ph (0..3) + Valid Shift Register v[13:0]</text>
+<text x="520" y="225" text-anchor="middle" class="sm">Drives every buf write-enable, operand MUX select, and S1-S3 cae_dir direction</text>
+<text x="24" y="264" class="sm">Storage = 14 row regs (row0..row6, 2W each) + 14 buffer regs = 28 data regs + 16 ctrl FFs = 28W + 16 FFs. Beat latency = 14, set latency = 17.</text>
+</svg>

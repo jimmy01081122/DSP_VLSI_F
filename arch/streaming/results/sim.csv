@@ -1,0 +1,7 @@
+arch,variant,n,w,simulator,status,sets_accepted,sets_checked,sets_passed,sets_failed,sets_flushed,golden_pass,golden_stages_ok,perm_sent,perm_pass,zero_one_pass,random_pass,edge_pass,gap_pass,reset_pass,reset_flushed,latency_cycles_theory,latency_cycles_actual,cycles_per_set_theory,cycles_per_set_actual,sim_cycles,same_as_icarus,problems,log
+streaming,l2,8,8,icarus,PASS,43765,43753,43753,0,12,1,6,40320,40320,256,2000,92,1000,84,12,17,17,4,4,177539,yes,,arch/streaming/results/logs/sim_streaming_l2_N8_W8_icarus.log
+streaming,l2,8,8,verilator,PASS,43765,43753,43753,0,12,1,6,40320,40320,256,2000,92,1000,84,12,17,17,4,4,177539,yes,,arch/streaming/results/logs/sim_streaming_l2_N8_W8_verilator.log
+streaming,l2,8,16,icarus,PASS,43765,43753,43753,0,12,1,6,40320,40320,256,2000,92,1000,84,12,17,17,4,4,177991,yes,,arch/streaming/results/logs/sim_streaming_l2_N8_W16_icarus.log
+streaming,l2,8,16,verilator,PASS,43765,43753,43753,0,12,1,6,40320,40320,256,2000,92,1000,84,12,17,17,4,4,177991,yes,,arch/streaming/results/logs/sim_streaming_l2_N8_W16_verilator.log
+streaming,l2,8,32,icarus,PASS,43765,43753,43753,0,12,1,6,40320,40320,256,2000,92,1000,84,12,17,17,4,4,177923,yes,,arch/streaming/results/logs/sim_streaming_l2_N8_W32_icarus.log
+streaming,l2,8,32,verilator,PASS,43765,43753,43753,0,12,1,6,40320,40320,256,2000,92,1000,84,12,17,17,4,4,177923,yes,,arch/streaming/results/logs/sim_streaming_l2_N8_W32_verilator.log

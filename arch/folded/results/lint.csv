@@ -1,0 +1,7 @@
+arch,variant,n,w,status,verilator_warnings,icarus_warnings,waived,problems,log
+folded,stage_folded,8,8,PASS,0,0,,,arch/folded/results/logs/lint_folded_stage_folded_N8_W8.log
+folded,stage_folded,8,16,PASS,0,0,,,arch/folded/results/logs/lint_folded_stage_folded_N8_W16.log
+folded,stage_folded,8,32,PASS,0,0,,,arch/folded/results/logs/lint_folded_stage_folded_N8_W32.log
+folded,sequential,8,8,PASS,0,0,,,arch/folded/results/logs/lint_folded_sequential_N8_W8.log
+folded,sequential,8,16,PASS,0,0,,,arch/folded/results/logs/lint_folded_sequential_N8_W16.log
+folded,sequential,8,32,PASS,0,0,,,arch/folded/results/logs/lint_folded_sequential_N8_W32.log

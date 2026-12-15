@@ -1,0 +1,841 @@
+{
+ "beats": 4,
+ "buffer_lower_bound": 14,
+ "buffer_registers": 14,
+ "buffers": [
+  {
+   "before_stage": 1,
+   "lower_bound": 0,
+   "occupancy_by_phase": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "registers": 0,
+   "values": []
+  },
+  {
+   "before_stage": 2,
+   "lower_bound": 2,
+   "occupancy_by_phase": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "registers": 2,
+   "values": [
+    {
+     "first": 3,
+     "from_lane": 0,
+     "last": 3,
+     "produced": 2,
+     "read": 3,
+     "reg": 0,
+     "wire": 0
+    },
+    {
+     "first": 3,
+     "from_lane": 1,
+     "last": 4,
+     "produced": 2,
+     "read": 4,
+     "reg": 1,
+     "wire": 1
+    },
+    {
+     "first": 4,
+     "from_lane": 1,
+     "last": 4,
+     "produced": 3,
+     "read": 4,
+     "reg": 0,
+     "wire": 3
+    },
+    {
+     "first": 5,
+     "from_lane": 0,
+     "last": 5,
+     "produced": 4,
+     "read": 5,
+     "reg": 0,
+     "wire": 4
+    },
+    {
+     "first": 5,
+     "from_lane": 1,
+     "last": 6,
+     "produced": 4,
+     "read": 6,
+     "reg": 1,
+     "wire": 5
+    },
+    {
+     "first": 6,
+     "from_lane": 1,
+     "last": 6,
+     "produced": 5,
+     "read": 6,
+     "reg": 0,
+     "wire": 7
+    }
+   ]
+  },
+  {
+   "before_stage": 3,
+   "lower_bound": 2,
+   "occupancy_by_phase": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "registers": 2,
+   "values": [
+    {
+     "first": 5,
+     "from_lane": 0,
+     "last": 5,
+     "produced": 4,
+     "read": 5,
+     "reg": 0,
+     "wire": 0
+    },
+    {
+     "first": 5,
+     "from_lane": 1,
+     "last": 6,
+     "produced": 4,
+     "read": 6,
+     "reg": 1,
+     "wire": 2
+    },
+    {
+     "first": 6,
+     "from_lane": 1,
+     "last": 6,
+     "produced": 5,
+     "read": 6,
+     "reg": 0,
+     "wire": 3
+    },
+    {
+     "first": 7,
+     "from_lane": 0,
+     "last": 7,
+     "produced": 6,
+     "read": 7,
+     "reg": 0,
+     "wire": 4
+    },
+    {
+     "first": 7,
+     "from_lane": 1,
+     "last": 8,
+     "produced": 6,
+     "read": 8,
+     "reg": 1,
+     "wire": 6
+    },
+    {
+     "first": 8,
+     "from_lane": 1,
+     "last": 8,
+     "produced": 7,
+     "read": 8,
+     "reg": 0,
+     "wire": 7
+    }
+   ]
+  },
+  {
+   "before_stage": 4,
+   "lower_bound": 4,
+   "occupancy_by_phase": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "registers": 4,
+   "values": [
+    {
+     "first": 7,
+     "from_lane": 0,
+     "last": 8,
+     "produced": 6,
+     "read": 8,
+     "reg": 0,
+     "wire": 0
+    },
+    {
+     "first": 7,
+     "from_lane": 1,
+     "last": 10,
+     "produced": 6,
+     "read": 10,
+     "reg": 1,
+     "wire": 1
+    },
+    {
+     "first": 8,
+     "from_lane": 0,
+     "last": 11,
+     "produced": 7,
+     "read": 11,
+     "reg": 3,
+     "wire": 2
+    },
+    {
+     "first": 8,
+     "from_lane": 1,
+     "last": 9,
+     "produced": 7,
+     "read": 9,
+     "reg": 2,
+     "wire": 3
+    },
+    {
+     "first": 9,
+     "from_lane": 1,
+     "last": 10,
+     "produced": 8,
+     "read": 10,
+     "reg": 0,
+     "wire": 5
+    },
+    {
+     "first": 10,
+     "from_lane": 0,
+     "last": 11,
+     "produced": 9,
+     "read": 11,
+     "reg": 2,
+     "wire": 6
+    }
+   ]
+  },
+  {
+   "before_stage": 5,
+   "lower_bound": 4,
+   "occupancy_by_phase": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "registers": 4,
+   "values": [
+    {
+     "first": 10,
+     "from_lane": 0,
+     "last": 12,
+     "produced": 9,
+     "read": 12,
+     "reg": 0,
+     "wire": 0
+    },
+    {
+     "first": 11,
+     "from_lane": 0,
+     "last": 11,
+     "produced": 10,
+     "read": 11,
+     "reg": 2,
+     "wire": 3
+    },
+    {
+     "first": 10,
+     "from_lane": 1,
+     "last": 13,
+     "produced": 9,
+     "read": 13,
+     "reg": 1,
+     "wire": 4
+    },
+    {
+     "first": 12,
+     "from_lane": 1,
+     "last": 14,
+     "produced": 11,
+     "read": 14,
+     "reg": 2,
+     "wire": 5
+    },
+    {
+     "first": 13,
+     "from_lane": 1,
+     "last": 13,
+     "produced": 12,
+     "read": 13,
+     "reg": 0,
+     "wire": 6
+    },
+    {
+     "first": 11,
+     "from_lane": 1,
+     "last": 14,
+     "produced": 10,
+     "read": 14,
+     "reg": 3,
+     "wire": 7
+    }
+   ]
+  },
+  {
+   "before_stage": 6,
+   "lower_bound": 2,
+   "occupancy_by_phase": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "registers": 2,
+   "values": [
+    {
+     "first": 13,
+     "from_lane": 0,
+     "last": 13,
+     "produced": 12,
+     "read": 13,
+     "reg": 0,
+     "wire": 1
+    },
+    {
+     "first": 14,
+     "from_lane": 1,
+     "last": 14,
+     "produced": 13,
+     "read": 14,
+     "reg": 0,
+     "wire": 2
+    },
+    {
+     "first": 13,
+     "from_lane": 1,
+     "last": 14,
+     "produced": 12,
+     "read": 14,
+     "reg": 1,
+     "wire": 3
+    },
+    {
+     "first": 15,
+     "from_lane": 0,
+     "last": 15,
+     "produced": 14,
+     "read": 15,
+     "reg": 0,
+     "wire": 4
+    },
+    {
+     "first": 15,
+     "from_lane": 1,
+     "last": 16,
+     "produced": 14,
+     "read": 16,
+     "reg": 1,
+     "wire": 6
+    },
+    {
+     "first": 16,
+     "from_lane": 1,
+     "last": 16,
+     "produced": 15,
+     "read": 16,
+     "reg": 0,
+     "wire": 7
+    }
+   ]
+  }
+ ],
+ "cae_total": 6,
+ "caes_per_stage": 1,
+ "cycles_per_set": 4,
+ "data_registers": 28,
+ "dyn_dir_caes": 3,
+ "lanes": 2,
+ "latency_beats": 14,
+ "latency_set": 17,
+ "n": 8,
+ "natural_order": {
+  "buffer_lower_bound": 14,
+  "buffer_registers": 15,
+  "buffers": [
+   0,
+   2,
+   2,
+   5,
+   4,
+   2
+  ],
+  "latency_beats": 14,
+  "lower_bounds": [
+   0,
+   2,
+   2,
+   4,
+   4,
+   2
+  ]
+ },
+ "order_is_natural": false,
+ "order_searched": true,
+ "phase_bits": 2,
+ "row_registers": 14,
+ "stages": [
+  {
+   "d": 1,
+   "ops": [
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 1,
+     "lo": 0,
+     "slot": 0,
+     "src_hi": {
+      "kind": "row",
+      "lane": 1
+     },
+     "src_lo": {
+      "kind": "row",
+      "lane": 0
+     }
+    },
+    {
+     "asc": false,
+     "cae": 0,
+     "hi": 3,
+     "lo": 2,
+     "slot": 1,
+     "src_hi": {
+      "kind": "row",
+      "lane": 1
+     },
+     "src_lo": {
+      "kind": "row",
+      "lane": 0
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 5,
+     "lo": 4,
+     "slot": 2,
+     "src_hi": {
+      "kind": "row",
+      "lane": 1
+     },
+     "src_lo": {
+      "kind": "row",
+      "lane": 0
+     }
+    },
+    {
+     "asc": false,
+     "cae": 0,
+     "hi": 7,
+     "lo": 6,
+     "slot": 3,
+     "src_hi": {
+      "kind": "row",
+      "lane": 1
+     },
+     "src_lo": {
+      "kind": "row",
+      "lane": 0
+     }
+    }
+   ],
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "p": 1,
+   "q": 0,
+   "stage": 1,
+   "start": 1
+  },
+  {
+   "d": 2,
+   "ops": [
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 2,
+     "lo": 0,
+     "slot": 0,
+     "src_hi": {
+      "kind": "row",
+      "lane": 0
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 0
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 3,
+     "lo": 1,
+     "slot": 1,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 3
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 1
+     }
+    },
+    {
+     "asc": false,
+     "cae": 0,
+     "hi": 6,
+     "lo": 4,
+     "slot": 2,
+     "src_hi": {
+      "kind": "row",
+      "lane": 0
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 4
+     }
+    },
+    {
+     "asc": false,
+     "cae": 0,
+     "hi": 7,
+     "lo": 5,
+     "slot": 3,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 7
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 5
+     }
+    }
+   ],
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "p": 2,
+   "q": 1,
+   "stage": 2,
+   "start": 3
+  },
+  {
+   "d": 1,
+   "ops": [
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 1,
+     "lo": 0,
+     "slot": 0,
+     "src_hi": {
+      "kind": "row",
+      "lane": 0
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 0
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 3,
+     "lo": 2,
+     "slot": 1,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 3
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 2
+     }
+    },
+    {
+     "asc": false,
+     "cae": 0,
+     "hi": 5,
+     "lo": 4,
+     "slot": 2,
+     "src_hi": {
+      "kind": "row",
+      "lane": 0
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 4
+     }
+    },
+    {
+     "asc": false,
+     "cae": 0,
+     "hi": 7,
+     "lo": 6,
+     "slot": 3,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 7
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 6
+     }
+    }
+   ],
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "p": 2,
+   "q": 0,
+   "stage": 3,
+   "start": 5
+  },
+  {
+   "d": 4,
+   "ops": [
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 4,
+     "lo": 0,
+     "slot": 0,
+     "src_hi": {
+      "kind": "row",
+      "lane": 0
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 0
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 7,
+     "lo": 3,
+     "slot": 1,
+     "src_hi": {
+      "kind": "row",
+      "lane": 1
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 3
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 5,
+     "lo": 1,
+     "slot": 2,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 5
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 1
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 6,
+     "lo": 2,
+     "slot": 3,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 6
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 2
+     }
+    }
+   ],
+   "order": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "p": 3,
+   "q": 2,
+   "stage": 4,
+   "start": 8
+  },
+  {
+   "d": 2,
+   "ops": [
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 3,
+     "lo": 1,
+     "slot": 0,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 3
+     },
+     "src_lo": {
+      "kind": "row",
+      "lane": 0
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 2,
+     "lo": 0,
+     "slot": 1,
+     "src_hi": {
+      "kind": "row",
+      "lane": 0
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 0
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 6,
+     "lo": 4,
+     "slot": 2,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 6
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 4
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 7,
+     "lo": 5,
+     "slot": 3,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 7
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 5
+     }
+    }
+   ],
+   "order": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "p": 3,
+   "q": 1,
+   "stage": 5,
+   "start": 11
+  },
+  {
+   "d": 1,
+   "ops": [
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 1,
+     "lo": 0,
+     "slot": 0,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 1
+     },
+     "src_lo": {
+      "kind": "row",
+      "lane": 0
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 3,
+     "lo": 2,
+     "slot": 1,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 3
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 2
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 5,
+     "lo": 4,
+     "slot": 2,
+     "src_hi": {
+      "kind": "row",
+      "lane": 0
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 4
+     }
+    },
+    {
+     "asc": true,
+     "cae": 0,
+     "hi": 7,
+     "lo": 6,
+     "slot": 3,
+     "src_hi": {
+      "kind": "buf",
+      "wire": 7
+     },
+     "src_lo": {
+      "kind": "buf",
+      "wire": 6
+     }
+    }
+   ],
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "p": 3,
+   "q": 0,
+   "stage": 6,
+   "start": 13
+  }
+ ],
+ "valid_bits": 14
+}

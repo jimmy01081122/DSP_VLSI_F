@@ -1,0 +1,58 @@
+{
+ "rows": [
+  {
+   "control_cells": {
+    "$add": 1,
+    "$and": 36,
+    "$eq": 5,
+    "$logic_not": 1,
+    "$mux": 5,
+    "$not": 3,
+    "$or": 18,
+    "$reduce_or": 8
+   },
+   "edges": 30,
+   "nodes": {
+    "block": 4,
+    "ctrl": 1,
+    "in": 2,
+    "mux": 3,
+    "out": 3,
+    "reg": 6
+   },
+   "png": "arch/folded/docs/block_stage_folded_N8_W16.png",
+   "problems": [],
+   "register_bits": 262,
+   "status": "PASS",
+   "svg": "arch/folded/docs/block_stage_folded_N8_W16.svg",
+   "tag": "folded_stage_folded_N8_W16"
+  },
+  {
+   "control_cells": {
+    "$add": 2,
+    "$and": 58,
+    "$eq": 8,
+    "$logic_not": 2,
+    "$mux": 8,
+    "$not": 3,
+    "$or": 20,
+    "$reduce_or": 17
+   },
+   "edges": 50,
+   "nodes": {
+    "block": 1,
+    "ctrl": 1,
+    "in": 2,
+    "mux": 11,
+    "out": 3,
+    "reg": 7
+   },
+   "png": "arch/folded/docs/block_sequential_N8_W16.png",
+   "problems": [],
+   "register_bits": 264,
+   "status": "PASS",
+   "svg": "arch/folded/docs/block_sequential_N8_W16.svg",
+   "tag": "folded_sequential_N8_W16"
+  }
+ ]
+}

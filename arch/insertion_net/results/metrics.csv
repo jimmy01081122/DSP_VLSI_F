@@ -1,0 +1,7 @@
+category,arch,variant,n,w,area_um2,ge,area_reg_um2,area_cmp_um2,area_mux_ctrl_um2,cae_theory,cae_actual,ff_bits_theory,ff_bits_actual,crit_delay_ns,latency_cycles_theory,latency_cycles_actual,cycles_per_set_theory,cycles_per_set_actual,throughput_per_cycle,throughput_per_ns,area_time_um2_ns,sim_status,synth_status,notes
+1,insertion_net,comb,8,8,2824.388,3539.3,587.86,1169.336,1067.192,28,28,130,130,4.5438,2,2,1,1,8,1.7606,12833.45,PASS,PASS,
+1,insertion_net,comb,8,16,5243.392,6570.7,1166.676,1966.272,2110.444,28,28,258,258,5.9639,2,2,1,1,8,1.3414,31271.07,PASS,PASS,
+1,insertion_net,comb,8,32,10728.844,13444.7,2324.308,4185.776,4218.76,28,28,514,514,6.239,2,2,1,1,8,1.2823,66937.26,PASS,PASS,
+1,insertion_net,pipe,8,8,6287.974,7879.7,4115.02,1169.336,1003.618,28,28,910,910,0.3041,14,14,1,1,8,26.3071,1912.17,PASS,PASS,
+1,insertion_net,pipe,8,16,12030.382,15075.7,8166.732,1966.272,1897.378,28,28,1806,1806,0.4205,14,14,1,1,8,19.025,5058.78,PASS,PASS,
+1,insertion_net,pipe,8,32,24490.886,30690.3,16270.156,4185.776,4034.954,28,28,3598,3598,0.4653,14,14,1,1,8,17.1932,11395.61,PASS,PASS,

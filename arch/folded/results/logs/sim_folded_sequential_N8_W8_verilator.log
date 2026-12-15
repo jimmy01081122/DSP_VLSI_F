@@ -1,0 +1,28 @@
+$ verilator --binary --timing -Wall -Wno-fatal -Wno-TIMESCALEMOD -Wno-BLKSEQ --build-jobs 2 --top-module tb_sorter -GN=8 -GW=8 -GP=1 -Mdir build/sim/folded_sequential_N8_W8/obj_dir -o tb common/rtl/cmp_gt.v common/rtl/cae_dir.v arch/folded/rtl/bitonic_fold_top.v arch/folded/tb/dut_adapter.sv common/tb/tb_sorter.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.112 MB sources in 7 modules, into 1.439 MB in 10 C++ files needing 0.000 MB
+- Verilator: Walltime 6.702 s (elab=0.013, cvt=0.134, bld=6.526); cpu 0.173 s on 2 threads; alloced 29.207 MB
+$ build/sim/folded_sequential_N8_W8/obj_dir/tb +STIM=build/vec/N8_W8/stim.txt +GOLD=build/vec/N8_W8/golden.txt
+TB_CONFIG N=8 W=8 P=1 S=6
+TB_STAGE s=1 cyc=15 got=0105060204080703 exp=0105060204080703 OK
+TB_STAGE s=2 cyc=19 got=0102060507080403 exp=0102060507080403 OK
+TB_STAGE s=3 cyc=23 got=0102050608070403 exp=0102050608070403 OK
+TB_STAGE s=4 cyc=27 got=0807050601020403 exp=0807050601020403 OK
+TB_STAGE s=5 cyc=31 got=0807050604030102 exp=0807050604030102 OK
+TB_STAGE s=6 cyc=35 got=0807060504030201 exp=0807060504030201 OK
+TB_CAT id=0 sent=1 pass=1 fail=0 flushed=0
+TB_CAT id=1 sent=40320 pass=40320 fail=0 flushed=0
+TB_CAT id=2 sent=256 pass=256 fail=0 flushed=0
+TB_CAT id=3 sent=2000 pass=2000 fail=0 flushed=0
+TB_CAT id=4 sent=92 pass=92 fail=0 flushed=0
+TB_CAT id=5 sent=1000 pass=1000 fail=0 flushed=0
+TB_CAT id=6 sent=96 pass=93 fail=0 flushed=3
+TB_GOLDEN stages=6 seen_once=6 ok=6 bad=0
+TB_LATENCY min=25 max=25
+TB_INTERVAL min=24 max=24 count=43074
+TB_COUNTS accepted=43765 checked=43762 flushed=3 unexpected=0 leftover=0 xerr=0 overflow=0 timeout=0 cycles=1050349
+TB_RESULT PASS pass=43762 fail=0
+- common/tb/tb_sorter.sv:392: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 11ms; walltime 0.887 s; speed 11.703 ms/s
+- Verilator: cpu 0.898 s on 1 threads; alloced 89 MB

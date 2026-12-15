@@ -47,33 +47,53 @@ def vec_dir(w):
     return os.path.join(fl.BUILD, "vec", "N%d_W%d" % (fl.N, w))
 
 
-def make_vectors(widths):
+def write_custom_golden(outdir, w, name, trace):
+    path = os.path.join(outdir, "golden_%s.txt" % name)
+    with open(path, "w") as f:
+        f.write("%d\n" % (len(trace) - 1))
+        for row in trace:
+            f.write(gv.hexbus(row, w) + "\n")
+    return path
+
+
+def make_vectors(widths, arch=None):
     metas = {}
     ref.self_check(verbose=False)
+    gtrace = getattr(arch, "GOLDEN_TRACE", None) if arch is not None else None
     for w in widths:
         metas[w] = gv.generate(w, vec_dir(w))
+        gfile = "golden.txt"
+        if gtrace is not None:
+            gfile = "golden_%s.txt" % arch.NAME
+            write_custom_golden(vec_dir(w), w, arch.NAME, gtrace)
         # the vector files are not committed (they are regenerated on every
         # run); their checksums are, so that a result can be tied to them
         metas[w]["sha256"] = {f: fl.sha256(os.path.join(vec_dir(w), f))
-                              for f in ("stim.txt", "golden.txt")}
+                              for f in ("stim.txt", gfile)}
     return metas
 
 
-def plusargs(w):
-    return ["+STIM=%s/stim.txt" % vec_dir(w), "+GOLD=%s/golden.txt" % vec_dir(w)]
+def plusargs(w, arch=None):
+    gfile = "golden_%s.txt" % arch.NAME if (arch is not None and getattr(arch, "GOLDEN_TRACE", None) is not None) else "golden.txt"
+    return ["+STIM=%s/stim.txt" % vec_dir(w), "+GOLD=%s/%s" % (vec_dir(w), gfile)]
 
 
 def run_icarus(arch, var, w, out):
     log = os.path.join(out, "icarus.log")
     vvp = os.path.join(out, "tb.vvp")
+    tb = getattr(arch, "TB", TB)
+    tb_top = getattr(arch, "TB_TOP", "tb_sorter")
+    gtrace = getattr(arch, "GOLDEN_TRACE", None)
     cmd = ["iverilog", "-g2012", "-Wall", "-Wno-timescale", "-o", vvp,
-           "-P", "tb_sorter.N=%d" % fl.N, "-P", "tb_sorter.W=%d" % w,
-           "-P", "tb_sorter.P=%d" % var["tb_p"], "-s", "tb_sorter"]
-    cmd += list(arch.RTL) + [arch.ADAPTER, TB]
+           "-P", "%s.N=%d" % (tb_top, fl.N), "-P", "%s.W=%d" % (tb_top, w),
+           "-P", "%s.P=%d" % (tb_top, var["tb_p"])]
+    if gtrace is not None:
+        cmd += ["-P", "%s.S=%d" % (tb_top, len(gtrace) - 1)]
+    cmd += ["-s", tb_top] + list(arch.RTL) + [arch.ADAPTER, tb]
     rc, _ = fl.run(cmd, os.path.join(out, "icarus_build.log"))
     text = fl.read(os.path.join(out, "icarus_build.log"))
     if rc == 0:
-        rc, _ = fl.run(["vvp", "-n", vvp] + plusargs(w),
+        rc, _ = fl.run(["vvp", "-n", vvp] + plusargs(w, arch),
                        os.path.join(out, "icarus_run.log"))
         text += fl.read(os.path.join(out, "icarus_run.log"))
     with open(log, "w") as f:
@@ -84,11 +104,16 @@ def run_icarus(arch, var, w, out):
 def run_verilator(arch, var, w, out):
     log = os.path.join(out, "verilator.log")
     mdir = os.path.join(out, "obj_dir")
+    tb = getattr(arch, "TB", TB)
+    tb_top = getattr(arch, "TB_TOP", "tb_sorter")
+    gtrace = getattr(arch, "GOLDEN_TRACE", None)
     cmd = ["verilator", "--binary", "--timing", "-Wall", "-Wno-fatal",
            "-Wno-TIMESCALEMOD", "-Wno-BLKSEQ", "--build-jobs", "2",
-           "--top-module", "tb_sorter", "-GN=%d" % fl.N, "-GW=%d" % w,
-           "-GP=%d" % var["tb_p"], "-Mdir", mdir, "-o", "tb"]
-    cmd += list(arch.RTL) + [arch.ADAPTER, TB]
+           "--top-module", tb_top, "-GN=%d" % fl.N, "-GW=%d" % w,
+           "-GP=%d" % var["tb_p"]]
+    if gtrace is not None:
+        cmd += ["-GS=%d" % (len(gtrace) - 1)]
+    cmd += ["-Mdir", mdir, "-o", "tb"] + list(arch.RTL) + [arch.ADAPTER, tb]
     rc, _ = fl.run(cmd, os.path.join(out, "verilator_build.log"))
     # keep the tool messages, drop the long C++ compiler command lines
     text = "\n".join(l for l in fl.read(os.path.join(
@@ -96,7 +121,7 @@ def run_verilator(arch, var, w, out):
         if not re.match(r"\s*(g\+\+|ccache|make|ar |ranlib|rm |echo |/usr/bin/python3|ln )", l))
     text += "\n"
     if rc == 0:
-        rc, _ = fl.run([os.path.join(mdir, "tb")] + plusargs(w),
+        rc, _ = fl.run([os.path.join(mdir, "tb")] + plusargs(w, arch),
                        os.path.join(out, "verilator_run.log"))
         text += fl.read(os.path.join(out, "verilator_run.log"))
     with open(log, "w") as f:
@@ -133,7 +158,7 @@ def unpack(hexbus, w, n=fl.N):
     return [(x >> (i * w)) & ((1 << w) - 1) for i in range(n)]
 
 
-def judge(p, meta, th, w):
+def judge(p, meta, th, w, arch=None):
     """Problems of one parsed simulation (empty list = pass)."""
     bad = []
     need = ("config", "golden", "latency", "interval", "counts")
@@ -142,7 +167,10 @@ def judge(p, meta, th, w):
         return ["incomplete log (missing %s)" % ", ".join(miss or ["result"])]
     if p["result"] != "PASS":
         bad.append("testbench reports %s" % p["result"])
-    s = ref.num_stages(fl.N)
+    gtrace = getattr(arch, "GOLDEN_TRACE", None) if arch is not None else None
+    if gtrace is None:
+        gtrace = ref.GOLDEN_N8
+    s = len(gtrace) - 1
     c = p["config"]
     if (c["N"], c["W"], c["S"]) != (fl.N, w, s):
         bad.append("testbench ran N=%d W=%d S=%d" % (c["N"], c["W"], c["S"]))
@@ -171,8 +199,7 @@ def judge(p, meta, th, w):
     if meta["sent"]["perm"] != 40320:
         bad.append("vector file holds %d permutations" % meta["sent"]["perm"])
     # golden set: every stage seen exactly once, values equal to the
-    # hand-written table of the reference model (decoded here, independent
-    # of the comparison done by the testbench)
+    # reference model trace (decoded here, independent of the testbench)
     g = p["golden"]
     if (g["stages"], g["seen_once"], g["ok"], g["bad"]) != (s, s, s, 0):
         bad.append("golden: %d of %d stages seen once, %d ok, %d bad"
@@ -181,9 +208,9 @@ def judge(p, meta, th, w):
     if seen != list(range(1, s + 1)):
         bad.append("golden: stage lines for %s" % seen)
     for st in p["stage"]:
-        if unpack(st["got"], w) != ref.GOLDEN_N8[st["s"]]:
+        if unpack(st["got"], w) != gtrace[st["s"]]:
             bad.append("golden: stage %d is %s, table says %s"
-                       % (st["s"], unpack(st["got"], w), ref.GOLDEN_N8[st["s"]]))
+                       % (st["s"], unpack(st["got"], w), gtrace[st["s"]]))
     # measured cycle counts against the theory
     lat, ivl, cnt = p["latency"], p["interval"], p["counts"]
     if not (lat["min"] == lat["max"] == th["latency_cycles"]):
@@ -214,7 +241,7 @@ def simulate(arch, var, w, meta, sims):
         rc, log = RUNNERS[sim](arch, var, w, out)
         p = parse(fl.read(log))
         parsed[sim] = p
-        problems = judge(p, meta, th, w)
+        problems = judge(p, meta, th, w, arch)
         if rc != 0:
             problems.insert(0, "%s exit status %d" % (sim, rc))
         dst = os.path.join(fl.results_dir(arch), "logs", "sim_%s_%s.log" % (t, sim))
@@ -305,7 +332,7 @@ def main():
     sims = args.sim or SIMS
     fl.banner("simulation: %s (%d configurations, %s)"
               % (arch.NAME, len(todo), " + ".join(sims)))
-    metas = make_vectors(sorted({w for _, w in todo}))
+    metas = make_vectors(sorted({w for _, w in todo}), arch)
 
     def one(item):
         var, w = item
@@ -335,7 +362,7 @@ def main():
             and (r["variant"], r["w"], r["simulator"]) in order] + new
     rows.sort(key=lambda r: order.get((r["variant"], r["w"], r["simulator"]), 1e9))
     fl.write_json(os.path.join(rd, "sim.json"), {
-        "arch": arch.NAME, "testbench": TB, "categories": gv.CATS,
+        "arch": arch.NAME, "testbench": getattr(arch, "TB", TB), "categories": gv.CATS,
         "vectors": {str(w): {"sets": m["sent"], "resets": m["resets"], "sha256": m["sha256"]}
                     for w, m in metas.items()},
         "tools": {k: v for k, v in fl.tool_versions().items()

@@ -1,0 +1,6 @@
+$ verilator --lint-only -Wall --top-module insertion_net_top -GN=8 -GPIPE_EVERY=1 -GW=32 common/rtl/cmp_gt.v common/rtl/cae.v arch/insertion_net/rtl/insertion_net_top.v
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.044 MB sources in 4 modules, into 0.069 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.015 s (elab=0.005, cvt=0.008, bld=0.000); cpu 0.015 s on 1 threads; alloced 10.605 MB
+
+$ iverilog -g2005 -Wall -Wno-timescale -tnull -s insertion_net_top -P insertion_net_top.N=8 -P insertion_net_top.PIPE_EVERY=1 -P insertion_net_top.W=32 common/rtl/cmp_gt.v common/rtl/cae.v arch/insertion_net/rtl/insertion_net_top.v

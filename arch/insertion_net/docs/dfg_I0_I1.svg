@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="420" viewBox="0 0 1140 420">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker><marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker><marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#0f172a}.t{font-size:15.5px;font-weight:bold}.s{font-size:11px;fill:#475569}.l{font-size:11px;font-weight:bold}.sm{font-size:10px;fill:#334155}.val{font-size:9.5px;font-weight:bold;fill:#0f172a}.w{stroke:#475569;stroke-width:1.6;fill:none}.wr{stroke:#dc2626;stroke-width:2.2;fill:none}.wb{stroke:#2563eb;stroke-width:1.6;fill:none}.cae{fill:#ccfbf1;stroke:#0f766e;stroke-width:1.6}.reg{fill:#dbeafe;stroke:#1d4ed8;stroke-width:1.6}.mux{fill:#fef3c7;stroke:#b45309;stroke-width:1.6}.ctrl{fill:#f3e8ff;stroke:#7e22ce;stroke-width:1.6}</style>
+<rect width="1140" height="420" fill="#ffffff"/>
+<text x="24" y="28" class="t">I0 / I1: Insertion Sorting Network DFG (N = 8, 13 Stages, 28 Ascending CAEs)</text>
+<text x="24" y="48" class="s">I0 (comb): 13 stages in series (W=16 delay 5.9639 ns, 258 FF); I1 (pipe): register row after every stage (dashed blue cuts, delay 0.4205 ns, 1806 FF)</text>
+<line x1="92" y1="104" x2="1052" y2="104" class="w"/>
+<text x="82" y="108" text-anchor="end" class="l">w0: 3</text>
+<text x="1062" y="108" text-anchor="start" class="l">1 (y0)</text>
+<line x1="92" y1="138" x2="1052" y2="138" class="w"/>
+<text x="82" y="142" text-anchor="end" class="l">w1: 7</text>
+<text x="1062" y="142" text-anchor="start" class="l">2 (y1)</text>
+<line x1="92" y1="172" x2="1052" y2="172" class="w"/>
+<text x="82" y="176" text-anchor="end" class="l">w2: 4</text>
+<text x="1062" y="176" text-anchor="start" class="l">3 (y2)</text>
+<line x1="92" y1="206" x2="1052" y2="206" class="w"/>
+<text x="82" y="210" text-anchor="end" class="l">w3: 8</text>
+<text x="1062" y="210" text-anchor="start" class="l">4 (y3)</text>
+<line x1="92" y1="240" x2="1052" y2="240" class="w"/>
+<text x="82" y="244" text-anchor="end" class="l">w4: 6</text>
+<text x="1062" y="244" text-anchor="start" class="l">5 (y4)</text>
+<line x1="92" y1="274" x2="1052" y2="274" class="w"/>
+<text x="82" y="278" text-anchor="end" class="l">w5: 2</text>
+<text x="1062" y="278" text-anchor="start" class="l">6 (y5)</text>
+<line x1="92" y1="308" x2="1052" y2="308" class="w"/>
+<text x="82" y="312" text-anchor="end" class="l">w6: 1</text>
+<text x="1062" y="312" text-anchor="start" class="l">7 (y6)</text>
+<line x1="92" y1="342" x2="1052" y2="342" class="w"/>
+<text x="82" y="346" text-anchor="end" class="l">w7: 5</text>
+<text x="1062" y="346" text-anchor="start" class="l">8 (y7)</text>
+<text x="120.0" y="84" text-anchor="middle" class="sm">S1</text>
+<line x1="120.0" y1="104" x2="120.0" y2="138" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="120.0" cy="104" r="3.2" fill="#0f766e"/>
+<polygon points="120.0,138 116.0,131 124.0,131" fill="#0f766e"/>
+<line x1="155.4" y1="90" x2="155.4" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="190.8" y="84" text-anchor="middle" class="sm">S2</text>
+<line x1="190.8" y1="138" x2="190.8" y2="172" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="190.8" cy="138" r="3.2" fill="#0f766e"/>
+<polygon points="190.8,172 186.8,165 194.8,165" fill="#0f766e"/>
+<line x1="226.2" y1="90" x2="226.2" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="261.5" y="84" text-anchor="middle" class="sm">S3</text>
+<line x1="261.5" y1="104" x2="261.5" y2="138" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="261.5" cy="104" r="3.2" fill="#0f766e"/>
+<polygon points="261.5,138 257.5,131 265.5,131" fill="#0f766e"/>
+<line x1="261.5" y1="172" x2="261.5" y2="206" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="261.5" cy="172" r="3.2" fill="#0f766e"/>
+<polygon points="261.5,206 257.5,199 265.5,199" fill="#0f766e"/>
+<line x1="296.9" y1="90" x2="296.9" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="332.3" y="84" text-anchor="middle" class="sm">S4</text>
+<line x1="332.3" y1="138" x2="332.3" y2="172" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="332.3" cy="138" r="3.2" fill="#0f766e"/>
+<polygon points="332.3,172 328.3,165 336.3,165" fill="#0f766e"/>
+<line x1="332.3" y1="206" x2="332.3" y2="240" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="332.3" cy="206" r="3.2" fill="#0f766e"/>
+<polygon points="332.3,240 328.3,233 336.3,233" fill="#0f766e"/>
+<line x1="367.7" y1="90" x2="367.7" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="403.1" y="84" text-anchor="middle" class="sm">S5</text>
+<line x1="403.1" y1="104" x2="403.1" y2="138" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="403.1" cy="104" r="3.2" fill="#0f766e"/>
+<polygon points="403.1,138 399.1,131 407.1,131" fill="#0f766e"/>
+<line x1="403.1" y1="172" x2="403.1" y2="206" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="403.1" cy="172" r="3.2" fill="#0f766e"/>
+<polygon points="403.1,206 399.1,199 407.1,199" fill="#0f766e"/>
+<line x1="403.1" y1="240" x2="403.1" y2="274" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="403.1" cy="240" r="3.2" fill="#0f766e"/>
+<polygon points="403.1,274 399.1,267 407.1,267" fill="#0f766e"/>
+<line x1="438.5" y1="90" x2="438.5" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="473.8" y="84" text-anchor="middle" class="sm">S6</text>
+<line x1="473.8" y1="138" x2="473.8" y2="172" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="473.8" cy="138" r="3.2" fill="#0f766e"/>
+<polygon points="473.8,172 469.8,165 477.8,165" fill="#0f766e"/>
+<line x1="473.8" y1="206" x2="473.8" y2="240" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="473.8" cy="206" r="3.2" fill="#0f766e"/>
+<polygon points="473.8,240 469.8,233 477.8,233" fill="#0f766e"/>
+<line x1="473.8" y1="274" x2="473.8" y2="308" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="473.8" cy="274" r="3.2" fill="#0f766e"/>
+<polygon points="473.8,308 469.8,301 477.8,301" fill="#0f766e"/>
+<line x1="509.2" y1="90" x2="509.2" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="544.6" y="84" text-anchor="middle" class="sm">S7</text>
+<line x1="544.6" y1="104" x2="544.6" y2="138" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="544.6" cy="104" r="3.2" fill="#0f766e"/>
+<polygon points="544.6,138 540.6,131 548.6,131" fill="#0f766e"/>
+<line x1="544.6" y1="172" x2="544.6" y2="206" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="544.6" cy="172" r="3.2" fill="#0f766e"/>
+<polygon points="544.6,206 540.6,199 548.6,199" fill="#0f766e"/>
+<line x1="544.6" y1="240" x2="544.6" y2="274" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="544.6" cy="240" r="3.2" fill="#0f766e"/>
+<polygon points="544.6,274 540.6,267 548.6,267" fill="#0f766e"/>
+<line x1="544.6" y1="308" x2="544.6" y2="342" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="544.6" cy="308" r="3.2" fill="#0f766e"/>
+<polygon points="544.6,342 540.6,335 548.6,335" fill="#0f766e"/>
+<line x1="580.0" y1="90" x2="580.0" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="615.4" y="84" text-anchor="middle" class="sm">S8</text>
+<line x1="615.4" y1="138" x2="615.4" y2="172" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="615.4" cy="138" r="3.2" fill="#0f766e"/>
+<polygon points="615.4,172 611.4,165 619.4,165" fill="#0f766e"/>
+<line x1="615.4" y1="206" x2="615.4" y2="240" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="615.4" cy="206" r="3.2" fill="#0f766e"/>
+<polygon points="615.4,240 611.4,233 619.4,233" fill="#0f766e"/>
+<line x1="615.4" y1="274" x2="615.4" y2="308" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="615.4" cy="274" r="3.2" fill="#0f766e"/>
+<polygon points="615.4,308 611.4,301 619.4,301" fill="#0f766e"/>
+<line x1="650.8" y1="90" x2="650.8" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="686.2" y="84" text-anchor="middle" class="sm">S9</text>
+<line x1="686.2" y1="104" x2="686.2" y2="138" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="686.2" cy="104" r="3.2" fill="#0f766e"/>
+<polygon points="686.2,138 682.2,131 690.2,131" fill="#0f766e"/>
+<line x1="686.2" y1="172" x2="686.2" y2="206" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="686.2" cy="172" r="3.2" fill="#0f766e"/>
+<polygon points="686.2,206 682.2,199 690.2,199" fill="#0f766e"/>
+<line x1="686.2" y1="240" x2="686.2" y2="274" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="686.2" cy="240" r="3.2" fill="#0f766e"/>
+<polygon points="686.2,274 682.2,267 690.2,267" fill="#0f766e"/>
+<line x1="721.5" y1="90" x2="721.5" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="756.9" y="84" text-anchor="middle" class="sm">S10</text>
+<line x1="756.9" y1="138" x2="756.9" y2="172" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="756.9" cy="138" r="3.2" fill="#0f766e"/>
+<polygon points="756.9,172 752.9,165 760.9,165" fill="#0f766e"/>
+<line x1="756.9" y1="206" x2="756.9" y2="240" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="756.9" cy="206" r="3.2" fill="#0f766e"/>
+<polygon points="756.9,240 752.9,233 760.9,233" fill="#0f766e"/>
+<line x1="792.3" y1="90" x2="792.3" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="827.7" y="84" text-anchor="middle" class="sm">S11</text>
+<line x1="827.7" y1="104" x2="827.7" y2="138" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="827.7" cy="104" r="3.2" fill="#0f766e"/>
+<polygon points="827.7,138 823.7,131 831.7,131" fill="#0f766e"/>
+<line x1="827.7" y1="172" x2="827.7" y2="206" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="827.7" cy="172" r="3.2" fill="#0f766e"/>
+<polygon points="827.7,206 823.7,199 831.7,199" fill="#0f766e"/>
+<line x1="863.1" y1="90" x2="863.1" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="898.5" y="84" text-anchor="middle" class="sm">S12</text>
+<line x1="898.5" y1="138" x2="898.5" y2="172" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="898.5" cy="138" r="3.2" fill="#0f766e"/>
+<polygon points="898.5,172 894.5,165 902.5,165" fill="#0f766e"/>
+<line x1="933.8" y1="90" x2="933.8" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="969.2" y="84" text-anchor="middle" class="sm">S13</text>
+<line x1="969.2" y1="104" x2="969.2" y2="138" stroke="#0f766e" stroke-width="2.2"/>
+<circle cx="969.2" cy="104" r="3.2" fill="#0f766e"/>
+<polygon points="969.2,138 965.2,131 973.2,131" fill="#0f766e"/>
+<line x1="1004.6" y1="90" x2="1004.6" y2="356" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4,4"/>
+<text x="24" y="388" class="sm">Every CAE is ascending (min on top, max on bottom) connecting adjacent wires (i, i+1). Total depth S = 2N - 3 = 13, total CAEs = N(N-1)/2 = 28.</text>
+<text x="24" y="406" class="sm">Golden example [3, 7, 4, 8, 6, 2, 1, 5] verified at every one of the 13 intermediate stages in Icarus Verilog and Verilator.</text>
+</svg>

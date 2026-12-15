@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="345" viewBox="0 0 980 345">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker><marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker><marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#0f172a}.t{font-size:15.5px;font-weight:bold}.s{font-size:11px;fill:#475569}.l{font-size:11px;font-weight:bold}.sm{font-size:10px;fill:#334155}.val{font-size:9.5px;font-weight:bold;fill:#0f172a}.w{stroke:#475569;stroke-width:1.6;fill:none}.wr{stroke:#dc2626;stroke-width:2.2;fill:none}.wb{stroke:#2563eb;stroke-width:1.6;fill:none}.cae{fill:#ccfbf1;stroke:#0f766e;stroke-width:1.6}.reg{fill:#dbeafe;stroke:#1d4ed8;stroke-width:1.6}.mux{fill:#fef3c7;stroke:#b45309;stroke-width:1.6}.ctrl{fill:#f3e8ff;stroke:#7e22ce;stroke-width:1.6}</style>
+<rect width="980" height="345" fill="#ffffff"/>
+<text x="24" y="30" class="t">I2: Linear Shift-Register Insertion Sorter DFG (N = 8, 7 Comparators, 1 elem/cycle)</text>
+<text x="24" y="50" class="s">O(N) linear architecture: 1 input reg in_q + 7 parallel cmp_gt + 8-slot shift/insert array r[0..7]; W = 16 delay = 0.5974 ns, 149 FF</text>
+<rect x="34" y="130" width="84" height="58" rx="5" class="reg"/>
+<text x="76" y="155" text-anchor="middle" class="l">in_q</text>
+<text x="76" y="172" text-anchor="middle" class="sm">W bit</text>
+<rect x="34" y="232" width="170" height="54" rx="5" class="ctrl"/>
+<text x="119" y="255" text-anchor="middle" class="l">cnt[2:0] -&gt; occ[0..6]</text>
+<text x="119" y="272" text-anchor="middle" class="sm">bitwise unary mask (no &gt;)</text>
+<line x1="118" y1="159" x2="176" y2="159" class="wr"/>
+<line x1="176" y1="86" x2="176" y2="159" class="wr"/>
+<line x1="176" y1="86" x2="884" y2="86" class="wr"/>
+<text x="530" y="79" text-anchor="middle" class="sm" style="fill:#dc2626">in_q broadcast to all 7 cmp_gt and all 8 insertion MUXes</text>
+<rect x="235" y="106" width="66" height="36" rx="4" class="cae"/>
+<text x="268" y="122" text-anchor="middle" class="val">cmp0</text>
+<text x="268" y="135" text-anchor="middle" class="sm">r0 &gt; in_q</text>
+<line x1="268" y1="86" x2="268" y2="106" class="wr" marker-end="url(#arr-r)"/>
+<line x1="268" y1="142" x2="268" y2="164" class="wr" marker-end="url(#arr-r)"/>
+<rect x="235" y="166" width="66" height="34" rx="4" class="mux"/>
+<text x="268" y="187" text-anchor="middle" class="sm">2:1 MUX</text>
+<line x1="268" y1="200" x2="268" y2="224" class="wr" marker-end="url(#arr-r)"/>
+<rect x="235" y="226" width="66" height="40" rx="4" class="reg"/>
+<text x="268" y="250" text-anchor="middle" class="l">r[0]</text>
+<polyline points="301,246 312,246 312,183 323,183" class="wb" marker-end="url(#arr-b)"/>
+<rect x="323" y="106" width="66" height="36" rx="4" class="cae"/>
+<text x="356" y="122" text-anchor="middle" class="val">cmp1</text>
+<text x="356" y="135" text-anchor="middle" class="sm">r1 &gt; in_q</text>
+<line x1="356" y1="86" x2="356" y2="106" class="wr" marker-end="url(#arr-r)"/>
+<line x1="356" y1="142" x2="356" y2="164" class="wr" marker-end="url(#arr-r)"/>
+<rect x="323" y="166" width="66" height="34" rx="4" class="mux"/>
+<text x="356" y="187" text-anchor="middle" class="sm">3:1 MUX</text>
+<line x1="356" y1="200" x2="356" y2="224" class="wr" marker-end="url(#arr-r)"/>
+<rect x="323" y="226" width="66" height="40" rx="4" class="reg"/>
+<text x="356" y="250" text-anchor="middle" class="l">r[1]</text>
+<polyline points="389,246 400,246 400,183 411,183" class="wb" marker-end="url(#arr-b)"/>
+<rect x="411" y="106" width="66" height="36" rx="4" class="cae"/>
+<text x="444" y="122" text-anchor="middle" class="val">cmp2</text>
+<text x="444" y="135" text-anchor="middle" class="sm">r2 &gt; in_q</text>
+<line x1="444" y1="86" x2="444" y2="106" class="wr" marker-end="url(#arr-r)"/>
+<line x1="444" y1="142" x2="444" y2="164" class="wr" marker-end="url(#arr-r)"/>
+<rect x="411" y="166" width="66" height="34" rx="4" class="mux"/>
+<text x="444" y="187" text-anchor="middle" class="sm">3:1 MUX</text>
+<line x1="444" y1="200" x2="444" y2="224" class="wr" marker-end="url(#arr-r)"/>
+<rect x="411" y="226" width="66" height="40" rx="4" class="reg"/>
+<text x="444" y="250" text-anchor="middle" class="l">r[2]</text>
+<polyline points="477,246 488,246 488,183 499,183" class="wb" marker-end="url(#arr-b)"/>
+<rect x="499" y="106" width="66" height="36" rx="4" class="cae"/>
+<text x="532" y="122" text-anchor="middle" class="val">cmp3</text>
+<text x="532" y="135" text-anchor="middle" class="sm">r3 &gt; in_q</text>
+<line x1="532" y1="86" x2="532" y2="106" class="wr" marker-end="url(#arr-r)"/>
+<line x1="532" y1="142" x2="532" y2="164" class="wr" marker-end="url(#arr-r)"/>
+<rect x="499" y="166" width="66" height="34" rx="4" class="mux"/>
+<text x="532" y="187" text-anchor="middle" class="sm">3:1 MUX</text>
+<line x1="532" y1="200" x2="532" y2="224" class="wr" marker-end="url(#arr-r)"/>
+<rect x="499" y="226" width="66" height="40" rx="4" class="reg"/>
+<text x="532" y="250" text-anchor="middle" class="l">r[3]</text>
+<polyline points="565,246 576,246 576,183 587,183" class="wb" marker-end="url(#arr-b)"/>
+<rect x="587" y="106" width="66" height="36" rx="4" class="cae"/>
+<text x="620" y="122" text-anchor="middle" class="val">cmp4</text>
+<text x="620" y="135" text-anchor="middle" class="sm">r4 &gt; in_q</text>
+<line x1="620" y1="86" x2="620" y2="106" class="wr" marker-end="url(#arr-r)"/>
+<line x1="620" y1="142" x2="620" y2="164" class="wr" marker-end="url(#arr-r)"/>
+<rect x="587" y="166" width="66" height="34" rx="4" class="mux"/>
+<text x="620" y="187" text-anchor="middle" class="sm">3:1 MUX</text>
+<line x1="620" y1="200" x2="620" y2="224" class="wr" marker-end="url(#arr-r)"/>
+<rect x="587" y="226" width="66" height="40" rx="4" class="reg"/>
+<text x="620" y="250" text-anchor="middle" class="l">r[4]</text>
+<polyline points="653,246 664,246 664,183 675,183" class="wb" marker-end="url(#arr-b)"/>
+<rect x="675" y="106" width="66" height="36" rx="4" class="cae"/>
+<text x="708" y="122" text-anchor="middle" class="val">cmp5</text>
+<text x="708" y="135" text-anchor="middle" class="sm">r5 &gt; in_q</text>
+<line x1="708" y1="86" x2="708" y2="106" class="wr" marker-end="url(#arr-r)"/>
+<line x1="708" y1="142" x2="708" y2="164" class="wr" marker-end="url(#arr-r)"/>
+<rect x="675" y="166" width="66" height="34" rx="4" class="mux"/>
+<text x="708" y="187" text-anchor="middle" class="sm">3:1 MUX</text>
+<line x1="708" y1="200" x2="708" y2="224" class="wr" marker-end="url(#arr-r)"/>
+<rect x="675" y="226" width="66" height="40" rx="4" class="reg"/>
+<text x="708" y="250" text-anchor="middle" class="l">r[5]</text>
+<polyline points="741,246 752,246 752,183 763,183" class="wb" marker-end="url(#arr-b)"/>
+<rect x="763" y="106" width="66" height="36" rx="4" class="cae"/>
+<text x="796" y="122" text-anchor="middle" class="val">cmp6</text>
+<text x="796" y="135" text-anchor="middle" class="sm">r6 &gt; in_q</text>
+<line x1="796" y1="86" x2="796" y2="106" class="wr" marker-end="url(#arr-r)"/>
+<line x1="796" y1="142" x2="796" y2="164" class="wr" marker-end="url(#arr-r)"/>
+<rect x="763" y="166" width="66" height="34" rx="4" class="mux"/>
+<text x="796" y="187" text-anchor="middle" class="sm">3:1 MUX</text>
+<line x1="796" y1="200" x2="796" y2="224" class="wr" marker-end="url(#arr-r)"/>
+<rect x="763" y="226" width="66" height="40" rx="4" class="reg"/>
+<text x="796" y="250" text-anchor="middle" class="l">r[6]</text>
+<polyline points="829,246 840,246 840,183 851,183" class="wb" marker-end="url(#arr-b)"/>
+<line x1="884" y1="86" x2="884" y2="164" class="w" marker-end="url(#arr)"/>
+<rect x="851" y="166" width="66" height="34" rx="4" class="mux"/>
+<text x="884" y="187" text-anchor="middle" class="sm">2:1 MUX</text>
+<line x1="884" y1="200" x2="884" y2="224" class="wr" marker-end="url(#arr-r)"/>
+<rect x="851" y="226" width="66" height="40" rx="4" class="reg"/>
+<text x="884" y="250" text-anchor="middle" class="l">r[7]</text>
+<text x="24" y="306" class="sm">Blue arrows: shift-right path when occ[i-1] &amp; (r[i-1] &gt; in_q). Each slot either holds r[i], inserts in_q, or shifts r[i-1] right.</text>
+<text x="24" y="325" class="sm">Back-to-back sets run with zero idle bubbles (8 cycles/set, latency = 9 cycles); total FFs = (N+1)*W + 5 = 9W + 5.</text>
+</svg>

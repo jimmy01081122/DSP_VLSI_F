@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker><marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker><marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#0f172a}.t{font-size:15.5px;font-weight:bold}.s{font-size:11px;fill:#475569}.l{font-size:11px;font-weight:bold}.sm{font-size:10px;fill:#334155}.val{font-size:9.5px;font-weight:bold;fill:#0f172a}.w{stroke:#475569;stroke-width:1.6;fill:none}.wr{stroke:#dc2626;stroke-width:2.2;fill:none}.wb{stroke:#2563eb;stroke-width:1.6;fill:none}.cae{fill:#ccfbf1;stroke:#0f766e;stroke-width:1.6}.reg{fill:#dbeafe;stroke:#1d4ed8;stroke-width:1.6}.mux{fill:#fef3c7;stroke:#b45309;stroke-width:1.6}.ctrl{fill:#f3e8ff;stroke:#7e22ce;stroke-width:1.6}</style>
+<rect width="960" height="290" fill="#ffffff"/>
+<text x="24" y="30" class="t">A3: Fully Sequential Bitonic Sorter DFG (N = 8, CAES = 1, F = 24)</text>
+<text x="24" y="50" class="s">All 24 compare-exchange operations folded onto 1 cae_dir (6 stages x 4 steps); W = 16 critical path = 0.9365 ns (red)</text>
+<rect x="36" y="115" width="118" height="54" rx="5" class="reg"/>
+<text x="95" y="138" text-anchor="middle" class="l">in_q / r[0..7]</text>
+<text x="95" y="155" text-anchor="middle" class="sm">2 x 8 x W bit</text>
+<rect x="206" y="115" width="144" height="54" rx="5" class="mux"/>
+<text x="278" y="138" text-anchor="middle" class="l">7:1 Read MUX</text>
+<text x="278" y="155" text-anchor="middle" class="sm">pick 1 pair (a, b)</text>
+<rect x="402" y="115" width="128" height="54" rx="5" class="cae"/>
+<text x="466" y="138" text-anchor="middle" class="l">1 x cae_dir</text>
+<text x="466" y="155" text-anchor="middle" class="sm">1 comparator only</text>
+<rect x="582" y="115" width="156" height="54" rx="5" class="mux"/>
+<text x="660" y="138" text-anchor="middle" class="l">Write-Back MUX</text>
+<text x="660" y="155" text-anchor="middle" class="sm">update 2, hold 6 wires</text>
+<rect x="784" y="115" width="144" height="54" rx="5" class="ctrl"/>
+<text x="856" y="138" text-anchor="middle" class="l">Counters (s, t)</text>
+<text x="856" y="155" text-anchor="middle" class="sm">s=0..5, t=0..3 (F=24)</text>
+<line x1="154" y1="142" x2="206" y2="142" class="wr" marker-end="url(#arr-r)"/>
+<line x1="350" y1="142" x2="402" y2="142" class="wr" marker-end="url(#arr-r)"/>
+<line x1="530" y1="142" x2="582" y2="142" class="wr" marker-end="url(#arr-r)"/>
+<polyline points="660,115 660,85 95,85 95,115" class="wr" marker-end="url(#arr-r)"/>
+<text x="378" y="79" text-anchor="middle" class="sm" style="fill:#dc2626">feedback loop: 24 cycles/set, latency = 25 cycles (MUX + control dominate area)</text>
+<polyline points="856,169 856,207 278,207 278,169" class="wb" marker-end="url(#arr-b)"/>
+<line x1="466" y1="207" x2="466" y2="169" class="wb" marker-end="url(#arr-b)"/>
+<line x1="660" y1="207" x2="660" y2="169" class="wb" marker-end="url(#arr-b)"/>
+<text x="24" y="274" class="sm">Within each stage the 4 pairs are disjoint, so wires not selected in step t simply hold their value in r without extra buffer registers.</text>
+</svg>
