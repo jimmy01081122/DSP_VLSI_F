@@ -14,8 +14,8 @@
 | (4) 附錄 insertion sorter:I0 全平行網路、I1 逐級管線網路、I2 線性位移插入排序器 | 完成 | `arch/insertion_net/`、`arch/insertion_linear/` |
 | 類別二(Folding):A2 級摺疊（4 CAE）、A3 全循序（1 CAE） | 完成 | `arch/folded/` |
 | 類別三(Streaming):A4 串流架構（每週期 2 筆、6 CAE、lifetime 最小緩衝） | 完成 | `arch/streaming/` |
-| 延伸:跨架構 DFG 總覽(24 個 CAE 節點,標示 pipelining 的 cutset 與 A2 的 folding set、D_F) | 完成 | `docs/dfg.md` |
-| 類別二延伸:A2h 中間摺疊點(2 CAE)、A2s perfect shuffle 摺疊(固定接線,MUX 少 30.6%)、摺疊因子取捨與迴路迭代界限分析 | 完成 | `arch/folded/`、`arch/folded_shuffle/`、`docs/folding.md` |
+| 延伸:跨架構 DFG 總覽(24 個 CAE node,標示 pipelining 的 cutset 與 A2 的 folding set、D_F) | 完成 | `docs/dfg.md` |
+| 類別二延伸:A2h 中間 folding factor(2 CAE)、A2s perfect shuffle folding(固定接線,MUX 少 30.6%)、folding factor 取捨與 loop 的 iteration bound 分析 | 完成 | `arch/folded/`、`arch/folded_shuffle/`、`docs/folding.md` |
 | 類別四(統合) | 沒做 | – |
 
 沒做的項目、和計畫書不同的地方、數字的解讀限制都列在 [docs/known_limitations.md](docs/known_limitations.md)。
@@ -70,7 +70,7 @@ arch/
   parallel/          全平行基準:arch.py、tb/、results/、docs/
   pipelined/         管線化(k = 1、2、3):arch.py、tb/、results/、docs/
   folded/            類別二摺疊架構(A2 級摺疊、A2h 半級摺疊、A3 全循序):rtl/、tb/、results/、docs/
-  folded_shuffle/    類別二延伸:perfect shuffle 摺疊(A2s):rtl/、tb/、results/、docs/
+  folded_shuffle/    類別二延伸:perfect shuffle folding(A2s):rtl/、tb/、results/、docs/
   streaming/         類別三串流架構(A4 每週期 2 筆):model/、rtl/、tb/、results/、docs/
   insertion_net/     附錄插入排序網路(I0 全平行、I1 逐級管線):model/、rtl/、tb/、results/、docs/
   insertion_linear/  附錄線性插入排序器(I2 每週期 1 筆):rtl/、tb/、results/、docs/
@@ -91,7 +91,7 @@ docs/                文件與圖
 | [docs/metrics.md](docs/metrics.md) | 統一量測指標的定義與取得方式 |
 | [docs/granularity.md](docs/granularity.md) | Pipeline granularity analysis |
 | [docs/dfg.md](docs/dfg.md) | DFG 總覽與各架構用到的轉換 |
-| [docs/folding.md](docs/folding.md) | Folding 的取捨與迴路分析 |
+| [docs/folding.md](docs/folding.md) | Folding 的取捨與 loop 分析 |
 | [docs/known_limitations.md](docs/known_limitations.md) | 已知限制、和計畫書不同的地方、沒做的項目 |
 | [arch/parallel/README.md](arch/parallel/README.md) | 全平行基準:架構、方塊圖、理論值核對、結果 |
 | [arch/pipelined/README.md](arch/pipelined/README.md) | 管線化:架構、方塊圖、理論值核對、結果 |
