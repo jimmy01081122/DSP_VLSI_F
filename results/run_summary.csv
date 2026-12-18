@@ -1,12 +1,34 @@
 step,status,exit_status,command
 unit,PASS,0,python3 common/flow/unit.py
+lint folded,PASS,0,python3 common/flow/lint.py --arch folded
+lint folded_shuffle,PASS,0,python3 common/flow/lint.py --arch folded_shuffle
+lint insertion_linear,PASS,0,python3 common/flow/lint.py --arch insertion_linear
+lint insertion_net,PASS,0,python3 common/flow/lint.py --arch insertion_net
 lint parallel,PASS,0,python3 common/flow/lint.py --arch parallel
 lint pipelined,PASS,0,python3 common/flow/lint.py --arch pipelined
+lint streaming,PASS,0,python3 common/flow/lint.py --arch streaming
+sim folded,PASS,0,python3 common/flow/sim.py --arch folded
+sim folded_shuffle,PASS,0,python3 common/flow/sim.py --arch folded_shuffle
+sim insertion_linear,PASS,0,python3 common/flow/sim.py --arch insertion_linear
+sim insertion_net,PASS,0,python3 common/flow/sim.py --arch insertion_net
 sim parallel,PASS,0,python3 common/flow/sim.py --arch parallel
 sim pipelined,PASS,0,python3 common/flow/sim.py --arch pipelined
+sim streaming,PASS,0,python3 common/flow/sim.py --arch streaming
+synth folded,PASS,0,python3 common/flow/synth.py --arch folded
+synth folded_shuffle,PASS,0,python3 common/flow/synth.py --arch folded_shuffle
+synth insertion_linear,PASS,0,python3 common/flow/synth.py --arch insertion_linear
+synth insertion_net,PASS,0,python3 common/flow/synth.py --arch insertion_net
 synth parallel,PASS,0,python3 common/flow/synth.py --arch parallel
 synth pipelined,PASS,0,python3 common/flow/synth.py --arch pipelined
+synth streaming,PASS,0,python3 common/flow/synth.py --arch streaming
 metrics,PASS,0,python3 common/flow/metrics.py --all
+diagram folded,PASS,0,python3 common/flow/diagram.py --arch folded
+diagram folded_shuffle,PASS,0,python3 common/flow/diagram.py --arch folded_shuffle
+diagram insertion_linear,PASS,0,python3 common/flow/diagram.py --arch insertion_linear
+diagram insertion_net,PASS,0,python3 common/flow/diagram.py --arch insertion_net
 diagram parallel,PASS,0,python3 common/flow/diagram.py --arch parallel
 diagram pipelined,PASS,0,python3 common/flow/diagram.py --arch pipelined
+diagram streaming,PASS,0,python3 common/flow/diagram.py --arch streaming
+analysis dfg,PASS,0,python3 analysis/dfg.py
+analysis folding,PASS,0,python3 analysis/folding.py
 analysis granularity,PASS,0,python3 analysis/granularity.py

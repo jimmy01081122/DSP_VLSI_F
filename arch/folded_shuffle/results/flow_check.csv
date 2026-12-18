@@ -1,0 +1,4 @@
+arch,variant,n,w,area_um2,area_flat_um2,area_flat_vs_official_pct,crit_delay_ns,crit_delay_flat_ns,delay_flat_vs_official_pct,flat_delay_abc_in_synthesis_ns,flat_delay_stime_on_netlist_ns,stime_method_check
+folded_shuffle,ps,8,8,1355.536,1386.392,2.28,0.622,0.5864,-5.72,0.5864,0.5864,PASS
+folded_shuffle,ps,8,16,2571.422,2684.472,4.4,0.7495,0.6875,-8.28,0.6875,0.6875,PASS
+folded_shuffle,ps,8,32,5060.916,5361.762,5.94,0.7887,0.7365,-6.61,0.7365,0.7365,PASS

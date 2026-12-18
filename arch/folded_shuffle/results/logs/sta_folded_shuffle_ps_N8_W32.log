@@ -1,0 +1,15 @@
+$ yosys-abc -c read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/folded_shuffle_ps_N8_W32/sta.blif; topo; stime -p
+ABC command line: "read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/folded_shuffle_ps_N8_W32/sta.blif; topo; stime -p".
+
+Library "NangateOpenCellLibrary" from "lib/nangate45/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.06 sec
+Warning: Detected 2 multi-output gates (for example, "FA_X1").
+WireLoad = "none"  [1;33mGates =   1724[0m ( 17.6 %)   [1;32mCap =  3.2 ff[0m (  4.2 %)   [1;36mArea =     2714.00[0m ( 89.7 %)   [1;35mDelay =   788.66 ps[0m  ( 36.3 %)               
+Path  0 --     664 : 0    1 pi       A =   0.00  Df =   2.7   -0.7 ps  S =   5.6 ps  Cin =  0.0 ff  Cout =   1.0 ff  Cmax =   0.0 ff  G =    0  
+Path  1 --    2075 : 1    5 BUF_X1   A =   0.80  Df =  37.9   -2.9 ps  S =  20.2 ps  Cin =  0.9 ff  Cout =   7.6 ff  Cmax =  60.7 ff  G =  780  
+Path  2 --    2086 : 2    4 NAND2_X1 A =   0.80  Df =  58.4   -0.5 ps  S =  14.3 ps  Cin =  1.6 ff  Cout =   3.9 ff  Cmax =  59.4 ff  G =  235  
+Path  3 --    2199 : 1   10 BUF_X1   A =   0.80  Df = 101.6   -4.6 ps  S =  25.0 ps  Cin =  0.9 ff  Cout =   9.7 ff  Cmax =  60.7 ff  G =  999  
+Path  4 --    2713 : 1   10 BUF_X1   A =   0.80  Df = 170.8  -22.1 ps  S =  46.6 ps  Cin =  0.9 ff  Cout =  19.2 ff  Cmax =  60.7 ff  G = 2013  
+Path  5 --    2741 : 3    5 MUX2_X1  A =   1.86  Df = 257.5  -32.3 ps  S =  26.7 ps  Cin =  1.2 ff  Cout =   9.9 ff  Cmax =  60.5 ff  G =  775  
+Path  6 --    3013 : 3    1 MUX2_X1  A =   1.86  Df = 728.2   -3.3 ps  S =   9.1 ps  Cin =  1.2 ff  Cout =   0.9 ff  Cmax =  60.5 ff  G =   74  
+Path  7 --    3014 : 3    1 MUX2_X1  A =   1.86  Df = 788.7  -19.2 ps  S =  14.2 ps  Cin =  1.2 ff  Cout =   3.9 ff  Cmax =  60.5 ff  G =  315  
+Start-point = pi0663.  End-point = po387.

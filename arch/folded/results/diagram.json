@@ -30,6 +30,33 @@
   {
    "control_cells": {
     "$add": 2,
+    "$and": 50,
+    "$eq": 5,
+    "$logic_not": 1,
+    "$mux": 8,
+    "$not": 4,
+    "$or": 22,
+    "$reduce_or": 12
+   },
+   "edges": 52,
+   "nodes": {
+    "block": 2,
+    "ctrl": 1,
+    "in": 2,
+    "mux": 11,
+    "out": 3,
+    "reg": 7
+   },
+   "png": "arch/folded/docs/block_half_folded_N8_W16.png",
+   "problems": [],
+   "register_bits": 263,
+   "status": "PASS",
+   "svg": "arch/folded/docs/block_half_folded_N8_W16.svg",
+   "tag": "folded_half_folded_N8_W16"
+  },
+  {
+   "control_cells": {
+    "$add": 2,
     "$and": 58,
     "$eq": 8,
     "$logic_not": 2,

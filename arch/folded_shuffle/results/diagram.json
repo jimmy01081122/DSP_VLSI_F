@@ -1,0 +1,31 @@
+{
+ "rows": [
+  {
+   "control_cells": {
+    "$add": 1,
+    "$and": 4,
+    "$eq": 8,
+    "$logic_not": 1,
+    "$mux": 5,
+    "$not": 3,
+    "$or": 2,
+    "$reduce_or": 5
+   },
+   "edges": 33,
+   "nodes": {
+    "block": 4,
+    "ctrl": 1,
+    "in": 2,
+    "mux": 3,
+    "out": 3,
+    "reg": 6
+   },
+   "png": "arch/folded_shuffle/docs/block_ps_N8_W16.png",
+   "problems": [],
+   "register_bits": 263,
+   "status": "PASS",
+   "svg": "arch/folded_shuffle/docs/block_ps_N8_W16.svg",
+   "tag": "folded_shuffle_ps_N8_W16"
+  }
+ ]
+}

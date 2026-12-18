@@ -1,0 +1,16 @@
+$ yosys-abc -c read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/folded_half_folded_N8_W16/sta.blif; topo; stime -p
+ABC command line: "read_lib lib/nangate45/NangateOpenCellLibrary_typical.lib; read_constr common/flow/abc.constr; read_blif build/synth/folded_half_folded_N8_W16/sta.blif; topo; stime -p".
+
+Library "NangateOpenCellLibrary" from "lib/nangate45/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.07 sec
+Warning: Detected 2 multi-output gates (for example, "FA_X1").
+WireLoad = "none"  [1;33mGates =   1458[0m ( 19.7 %)   [1;32mCap =  3.6 ff[0m (  5.3 %)   [1;36mArea =     1874.24[0m ( 85.0 %)   [1;35mDelay =   974.03 ps[0m  ( 19.4 %)               
+Path  0 --     396 : 0    4 pi        A =   0.00  Df =  36.8  -16.8 ps  S =  36.6 ps  Cin =  0.0 ff  Cout =  14.8 ff  Cmax =   0.0 ff  G =    0  
+Path  1 --    1231 : 1   10 BUF_X4    A =   1.86  Df =  76.6  -21.6 ps  S =  18.7 ps  Cin =  3.2 ff  Cout =  27.3 ff  Cmax = 242.3 ff  G =  779  
+Path  2 --    1285 : 2    3 NOR2_X2   A =   1.33  Df = 107.1  -10.7 ps  S =  41.6 ps  Cin =  3.1 ff  Cout =  14.7 ff  Cmax =  53.4 ff  G =  465  
+Path  3 --    1293 : 3   10 OAI21_X4  A =   3.46  Df = 157.8  -14.2 ps  S =  31.6 ps  Cin =  6.1 ff  Cout =  18.1 ff  Cmax = 104.1 ff  G =  281  
+Path  4 --    1307 : 1   10 BUF_X4    A =   1.86  Df = 190.9  -15.1 ps  S =  12.5 ps  Cin =  3.2 ff  Cout =  16.2 ff  Cmax = 242.3 ff  G =  471  
+Path  5 --    1308 : 1   10 BUF_X1    A =   0.80  Df = 234.0   -2.2 ps  S =  37.2 ps  Cin =  0.9 ff  Cout =  15.1 ff  Cmax =  60.7 ff  G = 1539  
+Path  6 --    2326 : 4    1 OAI22_X1  A =   1.33  Df = 883.1  -41.4 ps  S =  29.3 ps  Cin =  1.6 ff  Cout =   1.7 ff  Cmax =  23.2 ff  G =   99  
+Path  7 --    2327 : 4    1 AOI211_X1 A =   1.33  Df = 947.7  -76.7 ps  S =  36.8 ps  Cin =  1.6 ff  Cout =   1.7 ff  Cmax =  14.5 ff  G =  100  
+Path  8 --    2329 : 3    1 OAI21_X1  A =   1.06  Df = 974.0  -62.5 ps  S =  28.5 ps  Cin =  1.6 ff  Cout =   3.9 ff  Cmax =  26.1 ff  G =  247  
+Start-point = pi395.  End-point = po346.

@@ -2,6 +2,8 @@
 
 Folded bitonic sorting network (Category 2):
   - stage_folded (A2): CAES = N/2 = 4 physical CAEs, folding factor F = 6
+  - half_folded  (A2h): CAES = N/4 = 2 physical CAEs, folding factor F = 12
+    (intermediate point between A2 and A3; same RTL, only CAES differs)
   - sequential   (A3): CAES = 1 physical CAE,        folding factor F = 24
 """
 NAME = "folded"
@@ -22,6 +24,9 @@ VARIANTS = [
     {"id": "stage_folded", "title": "A2: stage-folded (4 CAEs, F = 6)",
      "title_zh": "A2 級摺疊（4 CAE，F = 6）",
      "top_params": {"CAES": 4}, "tb_p": 4},
+    {"id": "half_folded", "title": "A2h: half stage-folded (2 CAEs, F = 12)",
+     "title_zh": "A2h 半級摺疊（2 CAE，F = 12）",
+     "top_params": {"CAES": 2}, "tb_p": 2},
     {"id": "sequential", "title": "A3: fully sequential (1 CAE, F = 24)",
      "title_zh": "A3 全循序（1 CAE，F = 24）",
      "top_params": {"CAES": 1}, "tb_p": 1},
@@ -55,7 +60,7 @@ def theory(n, w, variant):
         "flushed_per_reset": 1,
         "path_stages": 1,
         "formula": {
-            "cae": "N/2" if caes == n // 2 else "1",
+            "cae": {n // 2: "N/2", n // 4: "N/4", 1: "1"}.get(caes, "CAES"),
             "ff_bits": "2·N·W + %d" % ctrl_ff,
             "latency_cycles": "1 + F (= %d)" % (1 + f),
             "cycles_per_set": "F (= %d)" % f,
